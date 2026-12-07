@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1310">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Diamond Grind">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="Diamond Grind: workout plans for DJ (cross country, second base, basketball) and Hunter (catcher, pitcher, basketball, football).">
+  <title>Diamond Grind</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png">
+  <link rel="icon" type="image/x-icon" href="icons/favicon.ico">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+:root {
+  --bg: #0c1310;
+  --bg-elev: #111b15;
+  --surface: #18241c;
+  --surface-2: #1e2e24;
+  --line: #2a4033;
+  --line-soft: #23362b;
+  --text: #f3f7f4;
+  --muted: #9aafa2;
+  --faint: #6d8376;
+  --gold: #d6b15a;
+  --gold-soft: rgba(214, 177, 90, 0.16);
+  --green: #3ecf7a;
+  --green-soft: rgba(62, 207, 122, 0.14);
+  --teal: #5ec8d8;
+  --teal-soft: rgba(94, 200, 216, 0.14);
+  --amber: #f0a14a;
+  --amber-soft: rgba(240, 161, 74, 0.16);
+  --red: #e86b5a;
+  --red-soft: rgba(232, 107, 90, 0.14);
+  --blue: #7db3f0;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --header-h: 0px;
+  --nav-h: 0px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bot: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  min-height: 100%;
+}
+body {
+  padding-bottom: var(--safe-bot);
+}
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+a { color: var(--gold); }
+img { max-width: 100%; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+.sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: linear-gradient(180deg, #0c1310 85%, rgba(12,19,16,0.96));
+  border-bottom: 1px solid rgba(214, 177, 90, 0.28);
+  padding-top: var(--safe-top);
+}
+.app-header {
+  padding: 10px 16px 8px;
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo-mark {
+  width: 48px; height: 48px; border-radius: 12px; flex: none;
+  background: #fff;
+  object-fit: contain;
+  box-shadow: 0 0 0 1px rgba(214,177,90,0.45);
+}
+.header-titles { flex: 1; min-width: 0; }
+.header-titles h1 {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  font-weight: 750;
+  color: var(--gold);
+}
+.header-titles p {
+  margin: 1px 0 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: normal;
+  overflow: visible;
+}
+.athlete-switch {
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+  flex: none;
+}
+.athlete-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  min-width: 64px;
+  cursor: pointer;
+}
+.athlete-switch button.active-dj {
+  background: var(--green);
+  color: #062214;
+}
+.athlete-switch button.active-hunter {
+  background: var(--blue);
+  color: #0a1a30;
+}
+.week-progress {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.week-progress .bar {
+  flex: 1;
+  height: 6px;
+  background: var(--surface-2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.week-progress .bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #2a9a58, var(--gold));
+  border-radius: 99px;
+  width: 0%;
+  transition: width .3s ease;
+}
+
+.nav-wrap {
+  background: transparent;
+}
+.nav-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 12px 10px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tabs button {
+  flex: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nav-tabs button[aria-selected="true"] {
+  background: var(--gold);
+  color: #1a1406;
+  border-color: var(--gold);
+}
+.nav-tabs button .dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  margin-right: 5px;
+  background: var(--faint);
+  vertical-align: 1px;
+}
+.nav-tabs button.done .dot { background: var(--green); }
+.nav-tabs button[aria-selected="true"] .dot { background: #1a1406; }
+
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 14px 14px 40px;
+}
+.page { display: none; }
+.page.active { display: block; }
+
+.hero-card {
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(224,184,92,0.16), transparent 50%),
+    linear-gradient(180deg, #1c3024, #152019);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.hero-card .env {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 6px;
+}
+.hero-card h2 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.chip.gold { color: var(--gold); border-color: var(--gold-dim); background: var(--gold-soft); }
+.chip.green { color: var(--green); background: var(--green-soft); border-color: #1f5a38; }
+.chip.amber { color: var(--amber); background: var(--amber-soft); border-color: #7a4a16; }
+.chip.teal { color: var(--teal); background: var(--teal-soft); border-color: #2a5f68; }
+.hero-card .focus { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+.section-label {
+  margin: 18px 0 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.card.never-skip {
+  border-color: #8a5a1e;
+  background: linear-gradient(180deg, #2a2114, #1d241c);
+}
+.card.added {
+  border-color: #2a5f68;
+}
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.check-wrap { flex: none; padding-top: 2px; }
+.check-wrap input {
+  appearance: none;
+  width: 24px; height: 24px;
+  border-radius: 7px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  margin: 0;
+}
+.check-wrap input:checked {
+  background: var(--green);
+  border-color: var(--green);
+}
+.check-wrap input:checked::after {
+  content: "";
+  width: 6px; height: 11px;
+  border: solid #062214;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+.card-title {
+  flex: 1;
+  min-width: 0;
+}
+.card-title h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.badge {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+.badge.skip { background: var(--amber); color: #2a1604; }
+.badge.added { background: var(--teal); color: #062026; }
+.badge.sheet { background: var(--green-soft); color: var(--green); }
+.card-body { margin-top: 8px; padding-left: 34px; }
+@media (max-width: 380px) {
+  .card-body { padding-left: 0; }
+}
+.kv {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 2px 8px;
+  font-size: 0.86rem;
+  margin: 0 0 6px;
+}
+.kv dt { color: var(--faint); font-weight: 650; }
+.kv dd { margin: 0; }
+.notes, .cue {
+  margin: 6px 0 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.cue strong, .notes strong { color: var(--text); font-weight: 650; }
+.subitems { margin: 10px 0 0; display: grid; gap: 6px; }
+.subitem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.subitem label { flex: 1; font-size: 0.9rem; font-weight: 600; }
+.video-link, .btn, .btn-ghost, .btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--line);
+}
+.video-link, .btn-ghost {
+  background: var(--bg-elev);
+  color: var(--gold);
+  margin-top: 8px;
+}
+.btn {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.btn-gold {
+  background: var(--gold);
+  color: #1a1406;
+  border-color: var(--gold);
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.btn.danger { color: var(--red); border-color: #6a3028; }
+
+.counter {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  margin-top: 10px;
+}
+.counter h4 { margin: 0 0 8px; font-size: 0.9rem; }
+.counter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+.counter-row .label { font-size: 0.85rem; color: var(--muted); flex: 1; }
+.stepper { display: flex; align-items: center; gap: 6px; }
+.stepper button {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.stepper .val {
+  min-width: 52px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+.counter.warn { border-color: var(--red); background: var(--red-soft); }
+.stat-line { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+.stat-line b { color: var(--text); }
+.stat-line.good b { color: var(--green); }
+.stat-line.bad b { color: var(--amber); }
+
+.timer-box {
+  margin-top: 10px;
+  background: var(--bg-elev);
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+}
+.timer-face {
+  font-size: 2.2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  margin: 4px 0 8px;
+  color: var(--gold);
+}
+.presets { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.presets button, .timer-controls button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.presets button.on { background: var(--gold); color: #1a1406; border-color: var(--gold); }
+.timer-controls { display: flex; justify-content: center; gap: 8px; }
+.timer-box.running .timer-face { color: var(--green); }
+.timer-box.done .timer-face { color: var(--teal); }
+
+.search {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  outline: none;
+}
+.search:focus { border-color: var(--gold); }
+.group-title {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  padding: 10px 0 6px;
+  margin: 8px 0 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+  z-index: 5;
+}
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 24px 8px;
+}
+
+.log-form {
+  display: grid;
+  gap: 8px;
+}
+.log-form .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.log-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.log-form input, .log-form textarea, .log-form select {
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  border-radius: 10px;
+  padding: 10px 12px;
+  width: 100%;
+}
+.log-list { margin: 10px 0 0; display: grid; gap: 6px; }
+.log-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.88rem;
+}
+.log-item button {
+  border: 0;
+  background: transparent;
+  color: var(--faint);
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+.goal-meter { margin-top: 10px; }
+.goal-meter .track {
+  height: 10px;
+  background: var(--bg-elev);
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+}
+.goal-meter .fill {
+  height: 100%;
+  background: var(--green);
+  width: 0;
+  transition: width .3s ease;
+}
+.goal-meter .meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.disclaimer {
+  margin-top: 18px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: var(--bg-elev);
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  padding: 12px;
+}
+.footnote { font-size: 0.78rem; color: var(--faint); margin-top: 8px; }
+.install-hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.week-grid { display: grid; gap: 8px; }
+.week-day {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  cursor: pointer;
+  color: inherit;
+}
+.week-day .dow {
+  width: 46px;
+  font-weight: 800;
+  color: var(--gold);
+  flex: none;
+}
+.week-day .info { flex: 1; min-width: 0; }
+.week-day .info b { display: block; }
+.week-day .info span { display: block; font-size: 0.78rem; color: var(--muted); }
+.week-day .pct {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.week-day.today { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold-soft); }
+
+.callout {
+  background: var(--gold-soft);
+  border: 1px solid #6a5420;
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+.callout.teal { background: var(--teal-soft); border-color: #2a5f68; }
+
+.spark {
+  width: 100%;
+  height: 64px;
+  margin-top: 8px;
+}
+
+footer-actions, .footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+@media (min-width: 600px) {
+  body { font-size: 17px; }
+}
+
+.set-timer {
+  margin-top: 10px;
+  background: var(--bg-elev);
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+.set-timer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.set-timer-head .phase {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+.set-timer.resting .phase { background: var(--teal-soft); color: var(--teal); }
+.set-timer.running .timer-face { color: var(--green); }
+.set-timer.done .timer-face { color: var(--teal); }
+.set-dots { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.set-dots button {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0;
+}
+.set-dots button.on {
+  background: var(--green);
+  border-color: var(--green);
+  color: #062214;
+}
+.set-timer .hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+.auto-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.auto-row input { width: 16px; height: 16px; accent-color: var(--green); }
+.video-link.search {
+  color: var(--teal);
+  border-color: #2a5f68;
+}
+.video-note {
+  font-size: 0.72rem;
+  color: var(--faint);
+  margin-top: 4px;
+}
+
+  
+.season-switch { display: flex; gap: 8px; margin: 10px 0 6px; }
+.season-switch button { flex: 1; border: 1px solid var(--line); background: var(--surface); color: var(--muted); padding: 10px 8px; border-radius: 12px; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+.season-switch button.on { background: var(--gold); color: #1a1405; border-color: var(--gold); }
+.tip-list { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+.tip-list li { margin-bottom: 6px; }
+.used-on { font-size: 0.75rem; color: var(--faint); margin-top: 4px; }
+.subitem { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px 8px; align-items: start; }
+.subitem > .check-wrap { grid-column: 1; padding-top: 2px; }
+.subitem > label:not(.check-wrap) { grid-column: 2; min-width: 0; }
+.subitem > .video-link { grid-column: 1 / -1; justify-self: start; margin-top: 6px; }
+.subitem > .video-note, .subitem > .set-timer { grid-column: 1 / -1; min-width: 0; }
+.subitem .video-note { font-size: 0.72rem; color: var(--faint); margin-top: 2px; }
+.set-timer .presets { flex-wrap: wrap; }
+</style>
+</head>
+<body>
+  <div class="sticky-top">
+    <header class="app-header" id="header-root"></header>
+    <nav class="nav-wrap" aria-label="App sections">
+      <div class="nav-tabs" id="nav-tabs" role="tablist"></div>
+    </nav>
+  </div>
+  <main id="main"></main>
+  <script>
+window.DG = window.DG || {};
+window.DG.X = {"legswing": {"n": "Leg Swings (front-back and side-side)", "cue": "Stand tall, swing the leg loosely like a pendulum. Bigger each rep, no forcing."}, "askip": {"n": "A-Skips", "cue": "Tall posture, knee up, toe up, snap the foot down under the hip. Quick and rhythmic."}, "highknees": {"n": "High Knees", "cue": "Quick feet, knees to hip height, stay tall."}, "buttkicks": {"n": "Butt Kicks", "cue": "Heels to glutes, quick light steps."}, "carioca": {"n": "Carioca", "cue": "Hips turn and twist, trail leg crosses in front then behind. Stay light."}, "wgs": {"n": "World's Greatest Stretch", "cue": "Long lunge, elbow to instep, then rotate and reach. Breathe out as you rotate."}, "inchworm": {"n": "Inchworm Walkouts", "cue": "Hinge, walk the hands out to a plank, walk the feet in. Soft knees are fine."}, "jumprope": {"n": "Jump Rope (easy bounces)", "cue": "Light bounces on the balls of the feet, wrists turn the rope. Great for ankles and calves."}, "armcircles": {"n": "Arm Circles", "cue": "Big slow circles, both directions. Loosen up, no strain."}, "foamroll": {"n": "Foam Roll (quads, hamstrings, calves)", "cue": "Slow rolls, pause on tight spots for 10 to 20 s. Breathe."}, "hip9090": {"n": "90/90 Hip Switches", "cue": "Sit tall, knees at 90 degrees, rotate both knees side to side without rounding the back."}, "hipflexor": {"n": "Half-Kneeling Hip Flexor Stretch", "cue": "Tuck the tailbone, squeeze the back-leg glute, shift forward until you feel the front of the hip."}, "tspine": {"n": "Thoracic Open-Book Rotation", "cue": "Rotate through the upper back, keep the hips still. Follow the hand with your eyes."}, "deepsq": {"n": "Deep Squat Hold", "cue": "Heels down, chest up, elbows pushing knees out. Breathe."}, "rockback": {"n": "Quadruped Rock-Backs", "cue": "Hands and knees, sit hips back toward heels, keep the spine long."}, "ankleDF": {"n": "Knee-to-Wall Ankle Mobility", "cue": "Heel stays down, drive the knee over the middle toes toward the wall."}, "ankleCARs": {"n": "Ankle CARs (circles)", "cue": "Slow, big ankle circles through the full range, both directions."}, "yoga": {"n": "Easy Mobility Flow", "cue": "Move slowly, breathe, stay in comfortable ranges. This should feel good."}, "calfstretch": {"n": "Calf Stretch (straight and bent knee)", "cue": "Heel down, hips forward. Bend the knee to hit the deeper calf muscle."}, "hamstretch": {"n": "Hamstring Stretch", "cue": "Keep the knee soft, lift the leg until you feel a gentle stretch. No bouncing."}, "jband": {"n": "J-Band Arm Care Routine", "cue": "Light bands, slow reps, no pain. Shoulders stay down and back."}, "csactivation": {"n": "Band Shoulder Activation (rows, reverse fly, W-to-Y)", "cue": "Squeeze the shoulder blades, no shrugging. Light band, perfect reps."}, "csrecovery": {"n": "Band Shoulder Recovery", "cue": "Light band flow after throwing. Easy range, no strain."}, "bander": {"n": "Band External Rotation at the Side", "cue": "Elbow pinned to the side with a towel, rotate out, slow back. Light band."}, "bandir": {"n": "Band Internal Rotation at the Side", "cue": "Elbow pinned, rotate in toward the belly, slow return."}, "pushupplus": {"n": "Push-Up Plus", "cue": "At the top of a push-up push the floor away and round the upper back a little. Shoulder blades wrap around the ribs."}, "wallslide": {"n": "Wall Slides with Lift-Off", "cue": "Forearms on the wall, slide up as you reach, lift the forearms off the wall at the top."}, "ytw": {"n": "Prone Y-T-W Raises", "cue": "Face down on a bench or floor, thumbs up, raise slowly. Very light or no weight."}, "bandpull": {"n": "Band Pull-Aparts", "cue": "Arms straight, pull the band to the chest by squeezing the shoulder blades."}, "crossbody": {"n": "Cross-Body Shoulder Stretch", "cue": "Gently pull the arm across, shoulder blade stays down. No pain."}, "wristcurl": {"n": "Wrist Curls and Extensions (light)", "cue": "Forearm supported, slow up and down with 1 to 3 lb or a light band."}, "pronsup": {"n": "Forearm Pronation and Supination (hammer)", "cue": "Elbow bent, forearm supported, rotate palm up and down slowly."}, "grip": {"n": "Grip Squeezes (gripper or ball)", "cue": "Squeeze hard for 2 s, release slowly. Stop if the forearm cramps."}, "ricebucket": {"n": "Rice Bucket", "cue": "Open and close the fists, spread the fingers, easy wrist turns."}, "neckiso": {"n": "Neck Isometrics (4 directions)", "cue": "Press the head into your hand and hold. Push gently, no jerking."}, "qrthrow": {"n": "Quick-Release Throw Reps (glove to hand)", "cue": "Catch near the chest, glove to throwing hand fast, short arm action, stay on the balls of the feet."}, "lightcatch": {"n": "Warm-Up Catch (progressive distance)", "cue": "Start close and easy, back up gradually. Smooth, loose throws."}, "gobsq": {"n": "Goblet Squat", "cue": "Hold the weight at the chest, sit between the heels, knees track over the toes, chest tall."}, "trapdl": {"n": "Trap Bar Deadlift (moderate)", "cue": "Push the floor away, hips and shoulders rise together, stand tall. Moderate weight, stop with 2 clean reps left."}, "traprdl": {"n": "Trap Bar RDL", "cue": "Soft knees, push the hips back, flat back, feel the hamstrings. Stand up by squeezing the glutes."}, "rfess": {"n": "Rear-Foot-Elevated Split Squat", "cue": "Back foot on a bench, drop straight down, front knee tracks over the toes, push through the whole front foot."}, "splitsq": {"n": "Split Squat", "cue": "Long stance, drop straight down, front heel stays flat."}, "sldl": {"n": "Single-Leg RDL", "cue": "Hinge on one leg with the back flat, reach the other leg long behind you. Light weight, touch a wall if needed."}, "stepup": {"n": "Step-Ups", "cue": "Whole foot on the box, drive through the heel, don't push off the back foot. Lower slowly."}, "latlunge": {"n": "Lateral Lunge", "cue": "Step wide, sit back into one hip, other leg stays straight, both feet point forward."}, "walklunge": {"n": "Dumbbell Walking Lunge", "cue": "Long steps, torso tall, back knee kisses the floor softly."}, "kbswing": {"n": "Kettlebell Swing", "cue": "Hinge, don't squat. Snap the hips forward and let the bell float to chest height."}, "glutebridge": {"n": "Glute Bridge", "cue": "Ribs down, push through the heels, squeeze the glutes at the top for 1 s."}, "slbridge": {"n": "Single-Leg Glute Bridge", "cue": "One foot down, other knee to chest, hips level, squeeze the glute."}, "calfraise": {"n": "Standing Calf Raise (slow)", "cue": "Up for 2 s, pause, down for 3 s through full range. Hold a wall for balance."}, "soleus": {"n": "Bent-Knee Calf Raise (soleus)", "cue": "Knees bent about 45 degrees, slow raise and lower. Protects the lower leg and Achilles."}, "tibraise": {"n": "Tibialis Raises (wall)", "cue": "Back to the wall, heels out, lift the toes high, lower slowly. Shin splint insurance."}, "nordic": {"n": "Assisted Nordic Hamstring Curl", "cue": "Kneel with feet held, lower slowly with a straight body, catch yourself with your hands, push back up."}, "shortfoot": {"n": "Short-Foot Exercise", "cue": "Grow the arch by pulling the ball of the foot toward the heel without curling the toes."}, "toeyoga": {"n": "Toe Yoga", "cue": "Lift the big toe while the little toes stay down, then reverse."}, "latwalk": {"n": "Banded Lateral Walks", "cue": "Mini-band above the knees, stay low, small steps, toes forward, no leaning."}, "clamshell": {"n": "Side-Lying Hip Abduction", "cue": "Stack the hips, lift the top leg slightly behind you with the toes level, slow lower."}, "wallsit": {"n": "Wall Sit", "cue": "Thighs parallel, back flat on the wall, breathe."}, "spanishsq": {"n": "Spanish Squat Hold (knee health)", "cue": "Band behind the knees, sit back, shins vertical, quads do the work. Great for knees."}, "calfhold": {"n": "Calf Raise Hold", "cue": "Rise up and hold at the top, steady balance."}, "pushup": {"n": "Push-Ups", "cue": "Body in one line, elbows about 45 degrees, chest to the floor. Do them on an incline if form breaks."}, "dbbench": {"n": "Dumbbell Bench Press", "cue": "Feet flat, shoulder blades pinched, lower to chest level, press up. Stay in control."}, "inclinedb": {"n": "Incline Dumbbell Press", "cue": "30 degree bench, elbows about 45 degrees, press up and slightly together."}, "dbrow": {"n": "Single-Arm Dumbbell Row", "cue": "Flat back, pull the elbow to the hip, pause, lower slowly."}, "chestrow": {"n": "Chest-Supported Dumbbell Row", "cue": "Chest on the incline bench, pull elbows back and squeeze the shoulder blades."}, "facepull": {"n": "Face Pulls (cable or band)", "cue": "Pull to the forehead with elbows high, squeeze the rear shoulders."}, "assistpull": {"n": "Assisted Pull-Up or Band Pull-Up", "cue": "Start from a dead hang, pull the chest to the bar, lower slowly. Use a band or foot assist."}, "invrow": {"n": "Inverted Row", "cue": "Body in a straight line, pull the chest to the bar, squeeze the shoulder blades."}, "seatedrow": {"n": "Seated Cable or Band Row", "cue": "Tall posture, pull elbows past the ribs, squeeze, return slowly."}, "deadbug": {"n": "Dead Bug", "cue": "Low back stays flat to the floor, move opposite arm and leg slowly."}, "birddog": {"n": "Bird Dog", "cue": "Flat back, reach long, hips stay square, pause 2 s."}, "plank": {"n": "Plank", "cue": "Straight line from head to heels, squeeze glutes, breathe."}, "sideplank": {"n": "Side Plank", "cue": "Hips high, body in one line, top shoulder stacked over bottom."}, "hollow": {"n": "Hollow Hold", "cue": "Low back pressed down, arms and legs long. Bend knees to make it easier."}, "pallof": {"n": "Pallof Press", "cue": "Stand sideways to the cable or band, press out and resist the twist. Hips and shoulders square."}, "suitcase": {"n": "Suitcase Carry", "cue": "One weight in one hand, stand tall, no leaning. Walk slowly."}, "farmer": {"n": "Farmer Carry", "cue": "Weights at the sides, tall posture, walk with quick controlled steps."}, "deadhang": {"n": "Dead Hang", "cue": "Relaxed shoulders, firm grip. A foot on a box can assist."}, "bearcrawl": {"n": "Bear Crawl", "cue": "Knees an inch off the floor, opposite hand and foot move together, hips low."}, "woodchop": {"n": "Half-Kneeling Band or Cable Chop", "cue": "Rotate from the trunk, arms stay long, hips stay square."}, "boxjump": {"n": "Box Jump (step down)", "cue": "Swing the arms, jump onto the box, land soft and tall, then step down. Never jump down."}, "broadjump": {"n": "Broad Jump (stick the landing)", "cue": "Swing the arms, jump out, land soft with hips back, hold the landing for 2 s."}, "pogo": {"n": "Pogo Hops", "cue": "Stiff ankles, quick light bounces, knees almost straight, bounce like a spring."}, "squatjump": {"n": "Squat Jump", "cue": "Quick dip, explode up, land soft with knees over the toes."}, "skater": {"n": "Skater Jumps", "cue": "Bound sideways from one foot to the other, land soft and hold for 1 s."}, "landing": {"n": "Landing Mechanics: Stick the Landing", "cue": "Land on both feet, hips back, chest up, knees track over the toes. Quiet landing."}, "hopstick": {"n": "Single-Leg Hop and Stick", "cue": "Hop forward on one leg, land soft and freeze for 2 s. Knee stays over the foot."}, "vertjump": {"n": "Vertical Jump (arm swing)", "cue": "Dip fast, swing the arms hard, jump tall, land soft on both feet."}, "jumpstop": {"n": "Basketball Jump-Stop Footwork", "cue": "Land on two feet at once, balanced and low, ready to pivot or pass."}, "medslam": {"n": "Med Ball Overhead Slam", "cue": "Reach tall, slam the ball hard into the floor, catch it on the bounce."}, "medscoop": {"n": "Rotational Scoop Toss", "cue": "Turn the hips first, then the arms. Toss against a wall with a light ball."}, "medshot": {"n": "Rotational Med Ball Shot-Put Throw", "cue": "Load the back hip, rotate hard and throw the ball against the wall. Quick and explosive."}, "medchest": {"n": "Med Ball Chest Pass (wall)", "cue": "Push from the chest, step into it, catch and repeat quickly."}, "accel": {"n": "Acceleration Starts (falling start)", "cue": "Lean until you almost fall, then drive out with low powerful steps. Push the ground behind you."}, "walldrill": {"n": "Wall Acceleration Drill", "cue": "Lean on the wall at 45 degrees, drive one knee up, then switch quickly. Straight line from ear to ankle."}, "sprint": {"n": "Short Sprints (10 to 30 yards)", "cue": "Tall, relaxed, quick arms. Run fast but smooth, then slow down gradually."}, "proagility": {"n": "5-10-5 Pro Agility Shuttle", "cue": "Stay low, touch the line, push off the outside foot and finish the last sprint."}, "lshuttle": {"n": "3-Cone L-Drill", "cue": "Stay low, touch each cone, turn tight around the middle cone."}, "defslide": {"n": "Defensive Slide", "cue": "Low stance, feet never cross, push off the back foot and stay balanced."}, "backpedal": {"n": "Backpedal and Break", "cue": "Quick backpedal with hips low, plant and drive forward on a coach's call."}, "decel": {"n": "Deceleration Stops", "cue": "Sprint, then brake with short quick steps, hips back, chest up. Hold the stop."}, "ladder": {"n": "Agility Ladder Footwork", "cue": "Quick light feet, eyes up, stay on the balls of the feet."}, "closeout": {"n": "Closeout and Slide Drill", "cue": "Sprint out with short choppy steps, hands up, drop into a low slide."}, "reactionstart": {"n": "Reaction Starts (partner call)", "cue": "Start from an athletic stance, react to a sound or hand drop, explode in the called direction."}, "shuttleint": {"n": "Shuttle Intervals (line sprints)", "cue": "Run to each line and back at a hard pace. Rest is part of the plan."}, "catchstance": {"n": "Catcher Stance Holds and Shifts", "cue": "Comfortable stance, chest up, heels down, weight on the balls of the feet. Slow shifts left and right."}, "blocking": {"n": "Catcher Blocking Drill (lateral block and recover)", "cue": "Slide the feet, knees down, chin tucked, glove between the knees, then pop back up."}, "popfoot": {"n": "Catcher Pop-Up and Throwing Footwork", "cue": "Rise with the glove-side foot, step quickly toward the target, short transfer, throw."}, "framing": {"n": "Framing Reps (light wrist weight)", "cue": "Quiet glove, firm wrist, stick the pitch. Use 1 to 2 lb only."}, "receiving": {"n": "Receiving Drill (one-knee)", "cue": "Relax the shoulder, quiet glove, firm wrist."}, "dpturn": {"n": "Double-Play Turn Footwork (second base)", "cue": "Catch it out front, quick feet into the base and a short, quick release."}, "gbshuffle": {"n": "Ground-Ball Shuffle and Field", "cue": "Shuffle to the ball with wide balanced feet, glove out front, funnel to the belly."}, "backhand": {"n": "Backhand Ground Ball and Throw", "cue": "Plant the outside foot, field out in front, quick crow-hop and throw."}, "firststep": {"n": "Second Base First-Step Lateral Range Drill", "cue": "Read, then crossover and drive. Low and quick."}, "easyrun": {"n": "Easy Run (conversational pace)", "cue": "You can talk in full sentences. Relax the shoulders and hands. Finish feeling like you could do more."}, "strides": {"n": "Strides (relaxed fast running)", "cue": "Smoothly build to about 90 percent over 20 s, relaxed and tall. Walk back to recover."}, "tempo": {"n": "Tempo Run (comfortably hard)", "cue": "Comfortably hard: you can say a few words, not a whole sentence. Smooth and steady."}, "intervals": {"n": "Cross-Country Interval Repeats", "cue": "Hard but controlled, about 5K race effort. Same pace on every rep."}, "hills": {"n": "Hill Repeats", "cue": "Run up with quick small steps and tall posture, jog down easily. Short and strong."}, "longrun": {"n": "Long Easy Run", "cue": "Easy, steady, relaxed. Walk breaks are fine at the start."}, "runform": {"n": "Running Form Drills (marching, skips, high knees)", "cue": "Tall posture, quick light feet, relaxed arms."}, "runwarm": {"n": "Runner's Dynamic Warm-Up", "cue": "Easy jog, leg swings, skips and strides. Get warm before any hard running."}};
+window.DG.VID = {"legswing": {"url": "https://www.youtube.com/watch?v=8_-3xijRzVE", "title": "Dynamic Warm Up- Leg Swings Front to Back / Side to Side"}, "askip": {"url": "https://www.youtube.com/watch?v=qwcDGGB392g", "title": "How to Improve Your Running Technique in 60 Seconds | A-Skip Tutorial"}, "highknees": {"url": "https://www.youtube.com/watch?v=MKusQlu6rYU", "title": "DYNAMIC WARM UP High Knees updated"}, "buttkicks": {"url": "https://www.youtube.com/watch?v=lTeE7Zi-QgA", "title": "DYNAMIC WARM UP Butt Kicks updated"}, "carioca": {"url": "https://www.youtube.com/watch?v=ViOHs1b6jGc", "title": "Dynamic Warmup Exercises | How to do Carioca 3 Ways"}, "wgs": {"url": "https://www.youtube.com/watch?v=-CiWQ2IvY34", "title": "The World's Greatest Stretch (Mobility Exercise) by Squat University"}, "inchworm": {"url": "https://www.youtube.com/watch?v=ttxQ_UPOwWc", "title": "Inchworm Walkout"}, "jumprope": {"url": "https://www.youtube.com/watch?v=fhBy8dadK7U", "title": "How To Jump Rope Skip | BASIC BOUNCE | For Beginners"}, "armcircles": {"url": "https://www.youtube.com/watch?v=YQMidmi9pb4", "title": "DYNAMIC WARM UP Arm Circles updated"}, "foamroll": {"url": "https://www.youtube.com/watch?v=6Uc4_ac_bo0", "title": "How to foam roll calves and hamstrings for increased mobility"}, "hip9090": {"url": "https://www.youtube.com/watch?v=m51AZSXMvEA", "title": "90 90 Hip Switch"}, "hipflexor": {"url": "https://www.youtube.com/watch?v=gqoPYLUgP48", "title": "Bulletproof Step-by-step Guide to the Half Kneeling Hip Flexor Stretch\" [stretching advice]"}, "tspine": {"url": "https://www.youtube.com/watch?v=7CDiwjIcxGc", "title": "Thoracic Rotation Open Book in Lunge on Wall"}, "deepsq": {"url": "https://www.youtube.com/watch?v=D3zYzIlbjXM", "title": "Mobility - Deep Squat Hold"}, "rockback": {"url": "https://www.youtube.com/watch?v=GImwCsuBLyo", "title": "Quadruped Rock Back - Hip Mobility Drill"}, "ankleDF": {"url": "https://www.youtube.com/watch?v=u3NbKOXl75k", "title": "Knee To Wall Test: Ankle Mobility (Dorsiflexion) | Aleks Physio"}, "ankleCARs": {"url": "https://youtu.be/BDNGAnp7u7s", "title": "Controlled Articular Rotations (CARs) - Ankle"}, "yoga": {"url": "https://www.youtube.com/watch?v=GWbEI6moUBo", "title": "10 MIN MOBILITY FLOW | Full Body Dynamic Stretch"}, "calfstretch": {"url": "https://www.youtube.com/watch?v=2_2GMXTc1BE", "title": "Plantar Fascia Standing Calf Stretch (gastrocnemius and soleus muscles)"}, "hamstretch": {"url": "https://www.youtube.com/watch?v=Il1L75v6gq0", "title": "Hamstring Stretch with a Strap, Supine - Ask Doctor Jo"}, "jband": {"url": "https://jaegersports.com/j-bands-exercises-baseball-workout/", "title": "J-Bands Baseball Exercises (Jaeger Sports)"}, "csactivation": {"url": "https://www.youtube.com/watch?v=iW455_cmxEk", "title": "Crossover Symmetry Activation Warm Up"}, "csrecovery": {"url": "https://www.youtube.com/watch?v=41YUdO7PEy8", "title": "Ultimate Shoulder Warm-up and Rehab Guide with Crossover Symmetry"}, "bander": {"url": "https://www.youtube.com/watch?v=_UvmPNGtlPM", "title": "Shoulder External Rotation with Resistive Band - Ask Doctor Jo"}, "bandir": {"url": "https://www.youtube.com/watch?v=ZXncuZKonas", "title": "Internal rotation shoulder strengthening with band"}, "pushupplus": {"url": "https://www.youtube.com/watch?v=3vHi5SNSlsA", "title": "Push Up Plus (Serratus Anterior)"}, "wallslide": {"url": "https://www.youtube.com/watch?v=k_zZ6XB9jds", "title": "Y Wall Slide + Lift Off"}, "ytw": {"url": "https://www.youtube.com/watch?v=TMnRKdNOrrA", "title": "Shoulder Mobility | Prone YTW"}, "bandpull": {"url": "https://www.youtube.com/watch?v=bYsgk9SrJ48", "title": "How to Do Band Pull Aparts: A Guide from Physical Therapists"}, "crossbody": {"url": "https://www.youtube.com/watch?v=3OYVdAlYuFA", "title": "Abduction/Flexion: Posterior Capsule (Cross-Body Stretch)"}, "wristcurl": {"url": "https://www.youtube.com/watch?v=hQIjpFTBsWs", "title": "COOL DOWN Wrist Flexion and Extension updated"}, "pronsup": {"url": "https://www.youtube.com/watch?v=-LfyhlA9UNM", "title": "Forearm Pronation and Supination With Hammer"}, "grip": {"url": "https://www.youtube.com/watch?v=8nMGOZuVjOU", "title": "Build Vice-Like Grip Strength at Home (8 Exercises)"}, "ricebucket": {"url": "https://www.youtube.com/watch?v=bLJcWB_TRJI", "title": "Rice Bucket Training - Follow Along Workout"}, "neckiso": {"url": "https://www.youtube.com/watch?v=FIDX97UFbUI", "title": "Football Drills & Skills : Neck Exercises for Football"}, "qrthrow": {"url": "https://www.youtube.com/watch?v=lN3sk2KgN1U", "title": "Ball Transfer at Second Base the Ripken Way"}, "lightcatch": {"url": "https://www.youtube.com/watch?v=T5bQXpGpjYs", "title": "Jaeger Sports Long Toss Demonstration  (Stretching Out & Pulling Down (from \"Thrive On Throwing 2\")"}, "gobsq": {"url": "https://www.youtube.com/watch?v=nfX7IFK9UNI", "title": "How to do a Goblet Squat  | Proper Form & Technique | NASM"}, "trapdl": {"url": "https://www.youtube.com/watch?v=JBMqhrqCDi8", "title": "TRAP BAR DEADLIFT: Cues & Common Mistakes"}, "traprdl": {"url": "https://www.youtube.com/watch?v=UsmtsYF2-cQ", "title": "Trap Bar RDL Technique"}, "rfess": {"url": "https://www.youtube.com/watch?v=Nwf7ajam_Ss", "title": "Bulgarian Split Squat (Rear Foot Elevated)"}, "splitsq": {"url": "https://www.youtube.com/watch?v=hXpGSa5HYqY", "title": "How to do a SPLIT SQUAT"}, "sldl": {"url": "https://www.youtube.com/watch?v=gPnUTh0k0kc", "title": "How to Do a Single-Leg Romanian Deadlift"}, "stepup": {"url": "https://www.youtube.com/watch?v=elhu-WC1qk4", "title": "Proper Step Ups/Downs"}, "latlunge": {"url": "https://www.youtube.com/watch?v=vwK7vZNQwUI", "title": "Lateral lunge - how to do it right."}, "walklunge": {"url": "https://www.youtube.com/watch?v=kRzcRkKy1ns", "title": "HOW TO DO A DUMBBELL WALKING LUNGE | Coach Kelly Cues"}, "kbswing": {"url": "https://www.youtube.com/watch?v=DqkYuWR4zRI", "title": "HOW TO DO A KETTLEBELL SWING WITHOUT HURTING YOUR BACK!"}, "glutebridge": {"url": "https://www.youtube.com/watch?v=OUgsJ8-Vi0E", "title": "How to Perform the Perfect Glute Bridge"}, "slbridge": {"url": "https://www.youtube.com/watch?v=yFNjwkUNIao", "title": "How To Single Leg  Glute Bridge Properly"}, "calfraise": {"url": "https://www.youtube.com/watch?v=k8ipHzKeAkQ", "title": "Exercises with an Athletic Trainer: Standing Calf Raises"}, "soleus": {"url": "https://www.youtube.com/watch?v=wEbwqWirQNw", "title": "Bent Knee Soleus Raise"}, "tibraise": {"url": "https://www.youtube.com/watch?v=knNE1ZebBeM", "title": "How to Perform Wall Lean Toe Lifts | Bodyweight Tibialis Raise | Fitness Tips | Shin Splints | Run"}, "nordic": {"url": "https://www.youtube.com/watch?v=mYfTCoOoX74", "title": "How To Do A PARTNER ASSISTED NORDIC HAMSTRING CURL | Exercise Demonstration Video and Guide"}, "shortfoot": {"url": "https://www.youtube.com/watch?v=z0-Vnmw2sxM", "title": "The Short Foot exercise | A great way to strengthen your feet"}, "toeyoga": {"url": "https://www.youtube.com/watch?v=qojzpnKVOcc", "title": "Toe Yoga For Healthy And Strong Feet"}, "latwalk": {"url": "https://www.youtube.com/watch?v=42cYOwpwOIc", "title": "How to properly perform Banded Crab Walk..(Band position for best Muscle Activation!)"}, "clamshell": {"url": "https://www.youtube.com/watch?v=9dJVwNzbH7s", "title": "Side-Lying Hip Abduction for Glute Medius"}, "wallsit": {"url": "https://www.youtube.com/watch?v=2EwWIc5nAAo", "title": "Wall Sits"}, "spanishsq": {"url": "https://www.youtube.com/watch?v=BjPBG7cm4RE", "title": "Spanish Squat Isometric Pause"}, "calfhold": {"url": "https://www.youtube.com/watch?v=2IZDcabLLoM", "title": "Isometric Hold Calf Raise | Dr. Dave Strength x Obey Strength"}, "pushup": {"url": "https://www.youtube.com/watch?v=WDIpL0pjun0", "title": "How to do a Push-Up | Proper Form & Technique | NASM"}, "dbbench": {"url": "https://www.youtube.com/watch?v=O7ECGhZj_Hc", "title": "How to do flat dumbbell bench press"}, "inclinedb": {"url": "https://www.youtube.com/watch?v=OC7Qs_SAO2E", "title": "How To Do Incline Dumbbell Press Correctly"}, "dbrow": {"url": "https://www.youtube.com/watch?v=roCP6wCXPqo", "title": "How to Perfect Your Dumbbell Row | Form Check | Men's Health"}, "chestrow": {"url": "https://www.youtube.com/watch?v=llFTFDwmGcw", "title": "How to PROPERLY Incline Dumbbell Row (CHEST SUPPORTED ROW DONE RIGHT)"}, "facepull": {"url": "https://www.youtube.com/watch?v=eTCBSFlCJ_s", "title": "How to do a Face Pull | Proper Form & Technique | NASM"}, "assistpull": {"url": "https://www.youtube.com/watch?v=5rR_bzBc1NA", "title": "Band Assisted Pull up"}, "invrow": {"url": "https://www.youtube.com/watch?v=GdyhjXlxE-U", "title": "How To PROPERLY Inverted Row For Muscle Gain"}, "seatedrow": {"url": "https://www.youtube.com/watch?v=vwHG9Jfu4sw", "title": "How to do the SEATED CABLE ROW! | 2 Minute Tutorial"}, "deadbug": {"url": "https://www.youtube.com/watch?v=GbSC02oU3To", "title": "How to Do a Dead Bug: A Guide from Physical Therapists"}, "birddog": {"url": "https://youtu.be/vKrtF7cyZ_w", "title": "Bird Dog - Correct"}, "plank": {"url": "https://youtu.be/DMHBqmxK6Mo", "title": "Long Arm Plank"}, "sideplank": {"url": "https://www.youtube.com/watch?v=NXr4Fw8q60o", "title": "How to Do a Side Plank | Ab Workout"}, "hollow": {"url": "https://youtu.be/o-YwE7lqQJY", "title": "Hollow Hold Tutorial"}, "pallof": {"url": "https://www.youtube.com/watch?v=_2xWmYNnFS8", "title": "How to Do the Pallof Press (Perfect Form for a Stronger Core)"}, "suitcase": {"url": "https://www.youtube.com/watch?v=jKnLY_MXIoA", "title": "Suitcase Carry | Proper Form Tutorial for Core & Grip Strength"}, "farmer": {"url": "https://www.youtube.com/watch?v=P8iSOHX73FE", "title": "Farmer's Carry Basics: The Best Core Exercise For A Strong, Pain Free Back"}, "deadhang": {"url": "https://www.youtube.com/watch?v=3CEmHJXbNpc", "title": "How to dead hang"}, "bearcrawl": {"url": "https://www.youtube.com/watch?v=Ee1BQNI6zN4", "title": "Bear Crawl"}, "woodchop": {"url": "https://www.youtube.com/watch?v=fYVKVAbbFTM", "title": "HighPerformanceHandbook.com: Half-Kneeling Cable Chop"}, "boxjump": {"url": "https://www.youtube.com/watch?v=DXu-8TAJwi4", "title": "How to do Box Jumps | Proper Form & Technique | NASM"}, "broadjump": {"url": "https://www.youtube.com/watch?v=7Du1KbwCdUk", "title": "How To Do A BROAD JUMP | Exercise Demonstration Video and Guide"}, "pogo": {"url": "https://www.youtube.com/watch?v=j0nl5dWuqN4", "title": "Pogo Jumps Tutorial - Proper Form and Technique"}, "squatjump": {"url": "https://www.youtube.com/watch?v=5xv0DKqe5XQ", "title": "Pre-Plyometrics (Metric 5) ACL Exercise: Mini Squat Jump"}, "skater": {"url": "https://www.youtube.com/watch?v=gI4_X1YHLwI", "title": "Skater Jumps"}, "landing": {"url": "https://www.youtube.com/watch?v=RThUCYRDyZw", "title": "Jumping Landing Mechanics"}, "hopstick": {"url": "https://www.youtube.com/watch?v=3_QHB0B9JyU", "title": "Single leg hop and stick"}, "vertjump": {"url": "https://www.youtube.com/watch?v=QcQCihNGteE", "title": "Countermovement Vertical Jump"}, "jumpstop": {"url": "https://www.youtube.com/watch?v=GAzEiu5OYMc", "title": "Fun Basketball Drills & Games: Footwork - Jump Stop & Pivoting Drills"}, "medslam": {"url": "https://www.youtube.com/watch?v=QxYhFwMd1Ks", "title": "How to Perform the Med Ball Slam"}, "medscoop": {"url": "https://www.youtube.com/watch?v=KN-ilhAvEes", "title": "TonyGentilcore.com Rotational Med Ball Scoop Toss"}, "medshot": {"url": "https://www.youtube.com/watch?v=EV5xVOSwVKc", "title": "SimoneBaseballPerformance.org - Rotational Medicine Ball Shot Put Throw"}, "medchest": {"url": "https://www.youtube.com/watch?v=sJAn-Nq9atw", "title": "Medicine Ball Chest Pass against Wall Demo"}, "accel": {"url": "https://www.youtube.com/watch?v=Rd3Bl2yAydY", "title": "Falling Start Sprint Drill | Improve Acceleration & Sprint Speed"}, "walldrill": {"url": "https://www.youtube.com/watch?v=G1WvfCbg8uE", "title": "Wall March | Sprint Mechanics & Acceleration Drill for Athletes"}, "sprint": {"url": "https://www.youtube.com/watch?v=3Du0OiBJz0Y", "title": "TOP 5 SPRINT MECHANIC DRILLS | SPEED TRAINING FOR ATHLETES"}, "proagility": {"url": "https://www.youtube.com/watch?v=z-wV9O8y-a0", "title": "Instructions for the Pro Agility Test (5-10-5)"}, "lshuttle": {"url": "https://www.youtube.com/watch?v=0yBaaE6E16s", "title": "3 Cone Loop Drills"}, "defslide": {"url": "https://www.youtube.com/watch?v=aqkELAKmVX8", "title": "Defensive Slide Tutorial"}, "backpedal": {"url": "https://www.youtube.com/watch?v=YVF6F6TbdDc", "title": "Backpedal Breaks Drill"}, "decel": {"url": "https://www.youtube.com/watch?v=CRIgM8L5ObM", "title": "Athletic Agility Series - Deceleration Drills (STOP ON A DIME)"}, "ladder": {"url": "https://www.youtube.com/watch?v=tMY5Cj39xN8", "title": "15 Fast Footwork Exercises | Increase Your Foot Speed With These Speed Ladder Drills"}, "closeout": {"url": "https://www.youtube.com/watch?v=7BHRx5-0IyE", "title": "Basketball Defense: Team USA Basketball Closeout Drill"}, "reactionstart": {"url": "https://www.youtube.com/watch?v=JrhLuQOCrR8", "title": "Partner Point Reaction Drill"}, "shuttleint": {"url": "https://www.youtube.com/watch?v=QuvH9YTMeAw", "title": "Suicide Sprints Conditioning Drill"}, "catchstance": {"url": "https://www.youtube.com/watch?v=Z2Xeb-ZuQtc", "title": "MLB Catcher shares his Hip Mobility Stretches | Catcher Mobility & Pre-Game Hip Warm Up Routine"}, "blocking": {"url": "https://www.youtube.com/watch?v=nckYn52q3-A", "title": "Blocking Drill - MLB Orioles catcher Austin Wynns"}, "popfoot": {"url": "https://www.youtube.com/watch?v=o3FgYkIm8-I", "title": "Youth Baseball Drill C6 — Catcher Pop-Time Drills | Dugout Logic Drill Cards"}, "framing": {"url": "https://www.youtube.com/watch?v=Kwo1k2i-tSE", "title": "3 SIMPLE FRAMING DRILLS FOR CATCHERS...that even MLB catchers do!  [Baseball Catching Drills]"}, "receiving": {"url": "https://www.youtube.com/watch?v=VGjOXzqDlHc", "title": "Master Receiving & Framing in 10 Minutes! (Best Catcher Drills Compilation)"}, "dpturn": {"url": "https://www.youtube.com/watch?v=NldD8v1bmCk", "title": "THE BEST 2B DOUBLE PLAY FOOTWORK | (Need To Do This!)"}, "gbshuffle": {"url": "https://www.youtube.com/watch?v=UaKsw2kdNeI", "title": "Second Base Drills - Middle Infield Series by IMG Academy Baseball Program (2 of 4)"}, "backhand": {"url": "https://www.youtube.com/watch?v=7UEIrLoLVlA", "title": "Teaching Backhand Technique when Fielding Ground Balls"}, "firststep": {"url": "https://www.youtube.com/watch?v=pEHWhvK3hwc", "title": "1st Step Drill To Increase Your Lateral Fielding Range ❕"}, "easyrun": {"url": "https://www.youtube.com/watch?v=kWFqpzu2Jw8", "title": "How slow should my easy runs ACTUALLY be? TIPS to calculate the right PACE to RACE FASTER!"}, "strides": {"url": "https://www.youtube.com/watch?v=H_-uz9HDYJc", "title": "From Beginner to Pro: How Strides Can Transform Your Running Journey"}, "tempo": {"url": "https://www.youtube.com/watch?v=IaHrfPgey08", "title": "Run Faster At Long Distances | Tempo Run Training & Zone 3"}, "intervals": {"url": "https://www.youtube.com/watch?v=i_iESjep83w", "title": "How a #1 High School XC Team Trains | Workout & Training Tips"}, "hills": {"url": "https://www.youtube.com/watch?v=6OwwCVSeN8o", "title": "HILL REPEATS RUNNING made EASY - a SIMPLE guide!"}, "longrun": {"url": "https://www.youtube.com/watch?v=-PepCNNZRZo", "title": "How Fast Should You Run Your Long Runs? | Long Run Pacing Explained"}, "runform": {"url": "https://www.youtube.com/watch?v=I8vns1znpBM", "title": "5 Minute EASY Running Drills Routine to Improve Form & Speed"}, "runwarm": {"url": "https://www.youtube.com/watch?v=psIY68ZMkyo", "title": "Dynamic Running Warm Up from Physical Therapist and Certified Athletic Trainer"}};
+/* Diamond Grind plans: built from scratch for Hunter and DJ. Exercises live in DG.X, videos in DG.VID. */
+(function () {
+  var DG = window.DG = window.DG || {};
+  function E(k, s, r, rest, o) { var x = { k: k, s: s, r: r, rest: rest }; if (o) for (var a in o) x[a] = o[a]; return x; }
+  function H(k, s, w, rest, o) { var x = { k: k, s: s, w: w, rest: rest }; if (o) for (var a in o) x[a] = o[a]; return x; }
+  function B(id, title, o, ex) { o = o || {}; o.id = id; o.title = title; o.ex = ex || []; return o; }
+  var SIDE = { es: true };
+  var VOL = { vol: true };
+  var VOLS = { vol: true, es: true };
+  var OPT = { opt: true };
+  var NS = { neverSkip: true };
+  var HABITS = function (p) {
+    return [
+      { id: p + "-h2o", title: "Hydration", dose: "About 80–100 oz of water spread across the day", noTimer: true, noVideo: true },
+      { id: p + "-food", title: "Fuel up", notes: "Protein with every meal, fruit and veggies, and carbs before and after training. Eat breakfast.", noTimer: true, noVideo: true },
+      { id: p + "-sleep", title: "Sleep", dose: "8–10 hours", notes: "Sleep is when the training pays off. Screens off 30 minutes before bed.", noTimer: true, noVideo: true },
+      { id: p + "-check", title: "Body check", notes: "Any joint soreness that sticks around, any pain, or a sore arm that lasts more than a day? Tell a coach or parent before the next session.", noTimer: true, noVideo: true }
+    ];
+  };
+
+  /* ---------------- HUNTER: catcher + pitcher, also basketball and football ---------------- */
+  var hunter = {
+    name: "Hunter",
+    sub: "Catcher · Pitcher · Hoops · Football",
+    intro: "Built for a catcher who also pitches and plays basketball and football. Two strength and speed days at Payton Martin Performance (Monday and Thursday), home-gym and skill days on Tuesday, Wednesday, Friday and Saturday, and Sunday off. Every session has arm care, and lifting is moderate and technique-first, which is right for a growing athlete.",
+    tips: [
+      "Catching and pitching both load the arm. Follow your league's pitch-count and rest rules, and do not catch after a hard pitching outing on the same day.",
+      "Lift moderate, not max. Stop every set with 2 clean reps still in the tank. Form beats weight.",
+      "No heavy overhead pressing. Pressing is done at an incline or on the floor, and heavy pulling matches the pressing.",
+      "Land softly: knees over toes, hips back, chest up. If landings get loud or sloppy, stop the jumps for the day.",
+      "Any pain (not normal muscle burn), swelling, or a sore elbow or shoulder that lasts: stop and tell a coach or parent."
+    ],
+    inSeason: [
+      ["Baseball in season", "Keep the Mon and Thu lifts, drop each lift by 1 set (the app does this), and skip the optional items. Keep arm care every throwing day. The Wednesday pitching session replaces extra throwing, not adds to it."],
+      ["Basketball in season", "Keep both PMP lifts (Mon and Thu), skip Friday jumps on game weeks, and keep landing work. Use game days as your conditioning."],
+      ["Football in season", "Keep Mon (legs) and Thu (total body) as the two lifts, skip Friday conditioning on game weeks, and keep neck work. Game day is the hard day."]
+    ],
+    days: [
+      { id: "mon", name: "Monday", short: "Mon", env: "PMP Facility", focus: "Lower Body Strength, Acceleration, Light Catch", duration: "75–90 min", intensity: "Moderate-High",
+        summary: "Dynamic warm-up and arm care first. Then acceleration and jump quality, a moderate lower-body strength block (hinge, squat, single leg), core, and a light catch session. Finish with shoulder recovery.",
+        blocks: [
+          B("mon-warm", "Dynamic Warm-Up", { equipment: "Turf", dose: "8–10 min", intensity: "Easy", cue: "Raise your temperature, no static stretching yet." },
+            [E("legswing", 1, "10 each leg, both directions", 30, SIDE), E("askip", 2, "20 yards", 30), E("carioca", 2, "20 yards each way", 30), E("wgs", 1, "4 each side", 30, SIDE)]),
+          B("mon-arm", "Arm Care Before Throwing", NS, [E("csactivation", 1, "full routine, about 5 min", 30), E("jband", 1, "full routine, about 5 min", 30)]),
+          B("mon-speed", "Acceleration & Sprint Mechanics", { equipment: "Turf Lane", dose: "15 min", intensity: "High Intent, Full Recovery", cue: "Every rep fast and clean. Stop if you slow down.", notes: "Full recovery between reps so each one is quality." },
+            [E("walldrill", 3, "5 per leg", 45, SIDE), E("accel", 5, "10 yards", 60), E("sprint", 3, "20 yards", 75)]),
+          B("mon-jump", "Jumps & Landing", { equipment: "Plyo Boxes, Turf", dose: "10 min", intensity: "Explosive, Low Reps", cue: "Land soft and quiet. Stick every landing for 2 seconds." },
+            [E("landing", 2, "5", 45, OPT), E("boxjump", 3, "4 (step down)", 60, VOL), E("broadjump", 3, "3 (stick it)", 60, VOL)]),
+          B("mon-str", "Lower Body Strength A", { equipment: "Trap Bar, Dumbbells, Kettlebell", dose: "25 min", intensity: "Moderate Load (2 clean reps left)", cue: "Control down, drive up. Three seconds lowering on squats.", notes: "Build the base for catching, throwing, jumping and tackling. Add weight only when every rep looks clean." },
+            [E("trapdl", 3, "5", 90, VOL), E("gobsq", 3, "8", 75, VOL), E("rfess", 3, "6 each leg", 75, VOLS), E("calfraise", 2, "12", 45)]),
+          B("mon-core", "Core & Anti-Rotation", { equipment: "Mat", dose: "6 min", intensity: "Controlled" },
+            [E("deadbug", 2, "8 each side", 30, SIDE), H("sideplank", 2, 30, 30, SIDE)]),
+          B("mon-throw", "Light Catch Play", { equipment: "Ball, Partner or Net", dose: "20–30 easy throws, 5–10 min", intensity: "Easy", cue: "Smooth and loose, no max effort.", notes: "Skills day for throwing. Start close and back up gradually, finish with a few relaxed throws from the catcher stance.", noTimer: true, vk: "lightcatch" }, []),
+          B("mon-rec", "Shoulder Recovery", NS, [E("csrecovery", 1, "full routine, about 5 min", 30)])
+        ] },
+      { id: "tue", name: "Tuesday", short: "Tue", env: "Home Gym", focus: "Rotational Power, Easy Upper, Catcher Hips", duration: "55–65 min", intensity: "Moderate",
+        summary: "Jump rope warm-up, rotational med ball power, moderate home upper-body work (no heavy pressing the day before pitching), shoulder arm care, football neck work, and catcher hip and ankle mobility with squat-stance stamina.",
+        blocks: [
+          B("tue-warm", "Warm-Up", { equipment: "Jump Rope, Mat", dose: "6–8 min", intensity: "Easy" },
+            [H("jumprope", 2, 60, 30), E("inchworm", 1, "5", 30), E("wgs", 1, "4 each side", 30, SIDE)]),
+          B("tue-rot", "Rotational & Total-Body Power", { equipment: "7 lb Med Ball, Wall", dose: "15 min", intensity: "Explosive, Low Reps", cue: "Turn the hips first, then throw. Explosive on every rep.", notes: "This is for throwing, hitting and tackling power. Rest fully so every throw is hard." },
+            [E("medscoop", 3, "5 each side", 45, VOLS), E("medshot", 3, "5 each side", 45, VOLS), E("medslam", 3, "6", 45, VOL), E("medchest", 3, "8", 45, OPT)]),
+          B("tue-upper", "Easy Upper Body & Trunk", { equipment: "Bowflex, Bands, Mat", dose: "15 min", intensity: "Moderate, not heavy", cue: "Smooth, controlled reps. Save heavier pressing for Thursday at PMP, the day after pitching.", notes: "Push-ups, rows and anti-rotation only. No heavy dumbbell pressing today." },
+            [E("pushup", 3, "10", 60, VOL), E("seatedrow", 3, "10", 60, VOL), E("facepull", 3, "12", 45), E("pallof", 3, "10 each side", 45, VOLS)]),
+          B("tue-arm", "Arm Care & Grip", { equipment: "Bands, Light Weights", dose: "12 min", intensity: "Light", cue: "Light weight and slow reps. This is protection, not a max set." },
+            [E("bander", 2, "12", 30), E("bandir", 2, "12", 30), E("ytw", 2, "8 each", 30), E("wristcurl", 2, "12", 30), E("grip", 2, "25 each hand", 30)]),
+          B("tue-neck", "Football Neck Strength", { equipment: "Hands", dose: "3 min", intensity: "Gentle", cue: "Push gently into your hand, no jerking." },
+            [H("neckiso", 2, 10, 30)]),
+          B("tue-cmob", "Catcher Hips, Ankles & Squat Stamina", { equipment: "Mat", dose: "12 min", intensity: "Easy, Controlled", cue: "Move through a comfortable range. Never force the knees or hips.", notes: "Catchers spend a lot of time in a deep squat. This keeps the hips and ankles ready and builds endurance in the stance." },
+            [E("hip9090", 2, "6 each side", 30, SIDE), E("rockback", 2, "8", 30), E("ankleDF", 2, "8 each side", 30, SIDE), H("catchstance", 3, 30, 45)]),
+          B("tue-roll", "Foam Roll", { equipment: "Foam Roller", dose: "5 min" }, [E("foamroll", 1, "5 min", 30)])
+        ] },
+      { id: "wed", name: "Wednesday", short: "Wed", env: "Home or Field", focus: "Pitching Day, Power, Change of Direction", duration: "70–85 min", intensity: "High Intent",
+        summary: "Warm-up and arm care first. Then a capped pitching session with the tracker, rotational power, and change-of-direction and deceleration work that can be done in a yard or driveway with cones. Finish with post-throw arm care. No heavy lifting today — that waits for Thursday at PMP.",
+        blocks: [
+          B("wed-warm", "Dynamic Warm-Up", { equipment: "Yard, Driveway or Court", dose: "8–10 min", intensity: "Easy" },
+            [E("legswing", 1, "10 each leg", 30, SIDE), E("askip", 2, "20 yards", 30), E("carioca", 2, "20 yards each way", 30), E("wgs", 1, "4 each side", 30, SIDE)]),
+          B("wed-arm", "Arm Care Before Throwing", NS, [E("csactivation", 1, "full routine, about 5 min", 30), E("jband", 1, "full routine, about 5 min", 30)]),
+          B("wed-pen", "Pitching Session", { equipment: "Mound, Catcher, or a net if you do not have a partner", dose: "20–30 min including warm-up throws", intensity: "Controlled to High Intent", cue: "Smooth, balanced, finish your delivery. Quality over speed.", notes: "Warm up with progressive catch first. Keep the pen to the tracker's pitch cap and follow your league's pitch-count and rest rules. No catching duty after a pitching session on the same day. This sits on a home day, not the day after Thursday's heavier upper-body work.", bullpen: true, noTimer: true, q: "youth pitching mechanics drills balance and finish" }, []),
+          B("wed-power", "Rotational Power", { equipment: "7 lb Med Ball, Wall", dose: "8 min", intensity: "Explosive, Low Reps", cue: "Hips lead, arms follow. Stay balanced." },
+            [E("medshot", 3, "5 each side", 45, VOLS), E("medslam", 3, "6", 45, VOL)]),
+          B("wed-cod", "Change of Direction & Deceleration", { equipment: "Cones, Yard, Driveway or Court", dose: "20 min", intensity: "High Intent, Full Recovery", cue: "Stay low, brake with short steps, stick the stop.", notes: "For basketball, football and base running. Alternate the starting direction each rep. You do not need the PMP turf — any flat, open space with two or three cones (or shoes) works." },
+            [E("proagility", 4, "1 rep", 60), E("lshuttle", 3, "1 rep", 60), E("decel", 3, "4 stops", 45), H("defslide", 3, 20, 40), E("backpedal", 3, "15 yards back, then break", 45, OPT)]),
+          B("wed-post", "Post-Throw Arm Care", NS, [E("csrecovery", 1, "full routine, about 5 min", 30), H("crossbody", 2, 30, 30, SIDE)])
+        ] },
+      { id: "thu", name: "Thursday", short: "Thu", env: "PMP Facility", focus: "Total-Body Strength B, Speed", duration: "80–90 min", intensity: "Moderate-High",
+        summary: "Warm-up and arm care, straight-line speed on the turf, then total-body strength with hinge, lunge, pull, press and hamstring work. This is the heavier upper-body day, placed the day after pitching. Finish with core and shoulder recovery.",
+        blocks: [
+          B("thu-warm", "Dynamic Warm-Up", { equipment: "Turf", dose: "8–10 min", intensity: "Easy" },
+            [E("legswing", 1, "10 each leg", 30, SIDE), E("askip", 2, "20 yards", 30), E("carioca", 2, "20 yards each way", 30), E("wgs", 1, "4 each side", 30, SIDE)]),
+          B("thu-arm", "Arm Care Before Throwing", NS, [E("csactivation", 1, "full routine, about 5 min", 30)]),
+          B("thu-speed", "Speed", { equipment: "Turf Lane", dose: "12 min", intensity: "High Intent, Full Recovery", cue: "Tall, relaxed, fast. Stop when speed drops." },
+            [E("accel", 3, "10 yards", 60), E("sprint", 4, "20 yards", 75)]),
+          B("thu-str", "Total-Body Strength B", { equipment: "Trap Bar, Dumbbells, Bar, Bench", dose: "30 min", intensity: "Moderate Load (2 clean reps left)", cue: "Strong, smooth reps. Pull as much as you press.", notes: "Trap-bar hinges, walking lunges, assisted pull-ups and dumbbell bench need the PMP weight room. Pulling and hamstring work protect the shoulders for throwing and the legs for sprinting." },
+            [E("traprdl", 3, "6", 90, VOL), E("walklunge", 3, "8 each leg", 75, VOLS), E("assistpull", 3, "5", 75, VOL), E("dbbench", 3, "8", 75, VOL), E("chestrow", 3, "10", 60, VOL), E("nordic", 2, "5", 60)]),
+          B("thu-core", "Core & Anti-Rotation", { equipment: "Mat, Band", dose: "6 min", intensity: "Controlled" },
+            [E("pallof", 3, "10 each side", 45, VOLS), H("hollow", 3, 25, 30)]),
+          B("thu-post", "Post-Throw Arm Care", NS, [E("csrecovery", 1, "full routine, about 5 min", 30)])
+        ] },
+      { id: "fri", name: "Friday", short: "Fri", env: "Home Gym", focus: "Jump Power, Catcher Skills, Conditioning", duration: "55–65 min", intensity: "Moderate",
+        summary: "Jump-rope warm-up, home jump work (no boxes), catcher blocking, pop-up footwork and receiving, core, grip, easy arm care, and optional court or yard conditioning. Lighter than Thursday so the legs and shoulders can recover.",
+        blocks: [
+          B("fri-warm", "Warm-Up", { equipment: "Jump Rope, Mat", dose: "6–8 min", intensity: "Easy" },
+            [H("jumprope", 2, 60, 30), E("legswing", 1, "10 each leg", 30, SIDE), E("inchworm", 1, "5", 30)]),
+          B("fri-jump", "Jump Power (at home)", { equipment: "Open Floor or Yard", dose: "12 min", intensity: "Explosive, Low Reps", cue: "Quiet, soft landings. Stop when landings get sloppy.", notes: "Box jumps stay at PMP on Monday. These are bodyweight jumps you can do at home: vertical jump and lateral power for basketball, plus first-step power for football and blocking." },
+            [E("squatjump", 3, "5", 45, VOL), E("vertjump", 3, "4", 60, VOL), E("skater", 3, "5 each side", 45, VOLS), E("hopstick", 2, "4 each leg", 45, OPT)]),
+          B("fri-catch", "Catcher Skills (no heavy load)", { equipment: "Mat, Glove, Light Wrist Weight (1–2 lb)", dose: "12 min", intensity: "Quick, Crisp", cue: "Quick feet, quiet glove, firm wrist.", notes: "Blocking, pop-up footwork and receiving reps build the explosiveness a catcher needs." },
+            [E("blocking", 3, "5 each side", 45, SIDE), E("popfoot", 3, "6", 45), E("receiving", 2, "10", 30), E("framing", 3, "10", 45, OPT)]),
+          B("fri-acc", "Light Single-Leg Accessories", { equipment: "Mini-Band, Mat", dose: "8 min", intensity: "Easy-Moderate", cue: "Control the lowering and finish tall.", notes: "Heavier hinges and lunges were yesterday at PMP. This is just hip and glute work." },
+            [E("slbridge", 2, "8 each leg", 45, SIDE), E("latwalk", 2, "10 steps each direction", 30)]),
+          B("fri-core", "Core", { equipment: "Mat, Band", dose: "6 min", intensity: "Controlled" },
+            [E("birddog", 2, "8 each side", 30, SIDE), H("plank", 2, 45, 30), E("woodchop", 2, "10 each side", 30, SIDE)]),
+          B("fri-grip", "Grip & Forearms", { equipment: "Dumbbells, Bar", dose: "5 min", intensity: "Moderate" },
+            [H("farmer", 2, 25, 60), H("deadhang", 2, 15, 60, OPT)]),
+          B("fri-cond", "Court & Field Conditioning", { equipment: "Yard, Driveway or Court", dose: "8 min", intensity: "Hard Intervals", cue: "Hard for 15 seconds, then easy for 45 seconds.", notes: "This builds the repeat-sprint fitness that basketball and football games ask for. Skip it on game weeks in season." },
+            [H("shuttleint", 8, 15, 45, OPT), E("closeout", 3, "1", 45, OPT)]),
+          B("fri-arm", "Easy Arm Care", { equipment: "Light Bands", dose: "5 min", intensity: "Light" }, [E("jband", 1, "full routine, about 5 min", 30)])
+        ] },
+      { id: "sat", name: "Saturday", short: "Sat", env: "Home or Field", focus: "Mobility, Recovery, Light Catcher Skills", duration: "40–50 min", intensity: "Low (Restorative)",
+        summary: "Easy full-body mobility flow, catcher hip and ankle work, calf and hamstring stretches, foam rolling, and optional light receiving reps.",
+        blocks: [
+          B("sat-flow", "Easy Mobility Flow", { equipment: "Mat", dose: "10–12 min", intensity: "Easy" }, [E("yoga", 1, "follow the video", 30)]),
+          B("sat-hips", "Hips, Ankles & Back", { equipment: "Mat", dose: "12 min", intensity: "Easy, Controlled", cue: "Breathe slowly. Never force a stretch." },
+            [E("hip9090", 2, "6 each side", 30, SIDE), H("hipflexor", 2, 30, 30, SIDE), E("tspine", 2, "6 each side", 30, SIDE), H("deepsq", 2, 45, 30), E("ankleDF", 2, "8 each side", 30, SIDE)]),
+          B("sat-legs", "Legs & Roll-Out", { equipment: "Foam Roller", dose: "10 min", intensity: "Easy" },
+            [H("calfstretch", 2, 30, 30, SIDE), H("hamstretch", 2, 30, 30, SIDE), E("foamroll", 1, "5 min", 30)]),
+          B("sat-catch", "Optional Light Receiving Reps", { equipment: "Glove, Partner", dose: "5–8 min", intensity: "Easy", cue: "Quiet glove, no pain." }, [E("receiving", 2, "10", 30, OPT)])
+        ] },
+      { id: "sun", name: "Sunday", short: "Sun", env: "Rest Day", focus: "Full Rest, Fuel & Sleep", duration: "Off", intensity: "Rest",
+        summary: "No training. Rest the arm and legs, eat well, drink water, and sleep. This is when the hard work shows up.",
+        blocks: HABITS("sun")
+      }
+    ]
+  };
+
+  /* ---------------- DJ: cross country, second base, basketball ---------------- */
+  var dj = {
+    name: "DJ",
+    sub: "Cross Country · 2B · Hoops",
+    intro: "Built for a 7th grader running cross country who also plays second base and basketball. The key idea: build a strong, injury-proof runner first, then add quick first steps and footwork for second base and jump and landing work for hoops. Two strength days at Payton Martin Performance (Monday and Thursday), running and skill work at home the other days, and Sunday off. Lifting stays moderate so it will not wear out his legs.",
+    tips: [
+      "Most running is EASY. If you can't talk in full sentences, slow down.",
+      "Add running slowly: no more than about 10 percent more total time in a week, and stop for any sharp pain.",
+      "Shin pain, arch pain or foot pain that keeps coming back: tell a coach or parent and take a day off. The shin and foot work in this plan is there to prevent it.",
+      "Lifting stays moderate. Finish each set with 2 clean reps left. No heavy lifting to failure that will leave the legs heavy for runs.",
+      "No jumping circuits or hard agility the day before a race or a game."
+    ],
+    inSeason: [
+      ["Cross country in season", "Keep the Wednesday quality run but with one less rep (the app lowers sets), keep the easy run and strides, race on Saturday instead of the long run, and take Sunday off. Lifts drop by 1 set and the optional shake-out is skipped."],
+      ["Baseball in season", "Keep the Friday footwork and quick-release work, and the arm care. Skip the optional extra throws, and keep the long run easy so the legs stay fresh for games."],
+      ["Basketball in season", "Keep both PMP lifts (Mon and Thu), keep landing work, and skip Thursday agility on game days. Use practices and games as your hard conditioning, and keep Saturday as an easy run or mobility."]
+    ],
+    days: [
+      { id: "mon", name: "Monday", short: "Mon", env: "PMP Facility", focus: "Leg Strength, Feet & Shins, Arm Care", duration: "60–75 min", intensity: "Moderate",
+        summary: "Warm-up, moderate leg strength (squat, step-up, hinge), foot, shin and calf armor that prevents running injuries, simple upper body, core, and short arm care for throwing.",
+        blocks: [
+          B("mon-warm", "Dynamic Warm-Up", { equipment: "Turf", dose: "8 min", intensity: "Easy" },
+            [E("legswing", 1, "10 each leg", 30, SIDE), E("askip", 2, "20 yards", 30), E("carioca", 2, "20 yards each way", 30), E("wgs", 1, "4 each side", 30, SIDE)]),
+          B("mon-str", "Leg Strength A", { equipment: "Kettlebell, Dumbbells, Box", dose: "20 min", intensity: "Moderate (2 clean reps left)", cue: "Control down, drive up. Light enough that the legs stay fresh for running.", notes: "Strong legs make a faster, more efficient runner. This is not heavy lifting." },
+            [E("gobsq", 3, "8", 60, VOL), E("stepup", 3, "8 each leg", 60, VOLS), E("sldl", 3, "8 each leg", 60, VOLS), E("glutebridge", 2, "10", 45)]),
+          B("mon-feet", "Feet, Shins & Calves (Runner's Armor)", { equipment: "Wall, Mat", dose: "10 min", intensity: "Controlled", cue: "Slow and clean. These protect against shin splints and foot pain.", notes: "Strong arches, shins and calves absorb the pounding of cross country." },
+            [H("shortfoot", 2, 20, 30, SIDE), E("tibraise", 2, "15", 30), E("calfraise", 3, "12", 45, VOL), E("soleus", 2, "12", 30), E("toeyoga", 1, "10", 30, OPT)]),
+          B("mon-upper", "Upper Body (Simple)", { equipment: "Dumbbells, Cable or Bar", dose: "10 min", intensity: "Moderate" },
+            [E("pushup", 2, "10", 60, VOL), E("invrow", 3, "8", 60, VOL), E("facepull", 2, "12", 45)]),
+          B("mon-core", "Core", { equipment: "Mat", dose: "6 min", intensity: "Controlled" },
+            [E("deadbug", 2, "8 each side", 30, SIDE), H("sideplank", 2, 25, 30, SIDE)]),
+          B("mon-arm", "Throwing Arm Care (short)", { equipment: "Bands", dose: "5 min", intensity: "Light", cue: "Light band, slow reps." },
+            [E("bander", 2, "12", 30), E("bandir", 2, "12", 30)])
+        ] },
+      { id: "tue", name: "Tuesday", short: "Tue", env: "Home Gym or Outside", focus: "Easy Run, Strides, Hip Stability", duration: "50–60 min", intensity: "Easy",
+        summary: "An easy conversational run with relaxed strides, then glute and hip stability work, a short core circuit, and calf and hamstring stretching. This sits the day after Monday's leg strength so the quality run can wait until Wednesday.",
+        blocks: [
+          B("tue-run", "Easy Run & Strides", { equipment: "Treadmill or Outside", dose: "25–35 min easy + 4 strides", intensity: "Easy (can talk in full sentences)", cue: "Relaxed and smooth. Short quick steps.", notes: "Start with about 20–25 minutes and add a few minutes every week or two. Strides come after the run when you are warm." },
+            [H("easyrun", 1, 1500, 60, { p: [1200, 1500, 1800, 2100] }), H("strides", 4, 20, 60)]),
+          B("tue-hip", "Hip & Glute Stability", { equipment: "Mini-Band, Mat", dose: "10 min", intensity: "Controlled", cue: "Feel the side of the hips work. No leaning.", notes: "Strong hips keep the knees stable and prevent common running aches." },
+            [E("latwalk", 2, "12 steps each direction", 30), E("clamshell", 2, "12 each side", 30, SIDE), E("glutebridge", 2, "12", 30), E("hip9090", 2, "6 each side", 30, SIDE)]),
+          B("tue-core", "Core", { equipment: "Mat", dose: "6 min", intensity: "Controlled" },
+            [H("plank", 2, 40, 30), E("birddog", 2, "8 each side", 30, SIDE), H("hollow", 2, 20, 30, OPT)]),
+          B("tue-mob", "Stretch & Roll", { equipment: "Mat, Foam Roller", dose: "8 min", intensity: "Easy" },
+            [H("calfstretch", 2, 30, 30, SIDE), H("hamstretch", 2, 30, 30, SIDE), E("foamroll", 1, "5 min", 30)])
+        ] },
+      { id: "wed", name: "Wednesday", short: "Wed", env: "Home Gym or Outside", focus: "Quality Run, Running Strength, Core", duration: "55–65 min", intensity: "Moderate-High",
+        summary: "Runner's warm-up, then this week's quality run (tempo, intervals, or hills, which rotate each week), light strength and bounce drills for running economy, and core. This sits two days after Monday's leg strength and the day before Thursday at PMP, so it is not stacked on a hard lift day.",
+        blocks: [
+          B("wed-warm", "Runner's Warm-Up", { equipment: "Outside or Treadmill", dose: "10 min", intensity: "Easy", cue: "Easy jog, then drills. Be warm before any hard running." },
+            [E("runwarm", 1, "follow the video, about 5 min", 30), E("runform", 1, "follow the video, about 5 min", 30)]),
+          B("wed-run", "Quality Run (this week's workout)", { equipment: "Outside, Track or Treadmill", dose: "Warm up 10 min, workout, then cool down 5–10 min easy", intensity: "Comfortably Hard", cue: "Same pace on every rep. Finish feeling strong, not wiped out.", notes: "The workout rotates each week between tempo, intervals and hills. Ask a coach or parent to help you pick the pace. Hard but controlled.",
+              alt: [H("tempo", 1, 900, 60, { p: [600, 900, 1200, 1500] }), H("intervals", 6, 90, 90, VOL), H("hills", 6, 45, 90, VOL)] }, []),
+          B("wed-str", "Running Strength & Economy", { equipment: "Box or Step, Mat, Yard", dose: "15 min", intensity: "Light-Moderate", cue: "Light, springy, quiet.", notes: "Strong, stiff ankles and springy feet make you more efficient. Split squats and pogos do not need the PMP weight room." },
+            [E("splitsq", 2, "8 each leg", 60, VOLS), E("pogo", 3, "15 hops", 45, VOL), E("hopstick", 2, "4 each leg", 45, OPT), E("nordic", 2, "4", 60, OPT)]),
+          B("wed-core", "Core", { equipment: "Mat", dose: "6 min", intensity: "Controlled" },
+            [H("sideplank", 2, 25, 30, SIDE), E("deadbug", 2, "8 each side", 30, SIDE), H("bearcrawl", 2, 20, 30, OPT)])
+        ] },
+      { id: "thu", name: "Thursday", short: "Thu", env: "PMP Facility", focus: "Strength B, First Step, Jump & Agility", duration: "70–85 min", intensity: "Moderate",
+        summary: "Warm-up, light-to-moderate full-body strength that uses the PMP weight room, short first-step and acceleration work on the turf, box jumps and landing, and basketball change of direction. No hard running today — the quality run was yesterday and the long run is Saturday.",
+        blocks: [
+          B("thu-warm", "Dynamic Warm-Up", { equipment: "Turf", dose: "8 min", intensity: "Easy" },
+            [E("legswing", 1, "10 each leg", 30, SIDE), E("askip", 2, "20 yards", 30), E("carioca", 2, "20 yards each way", 30), E("wgs", 1, "4 each side", 30, SIDE)]),
+          B("thu-str", "Strength B (stay fresh for weekend running)", { equipment: "Trap Bar, Dumbbells, Bar, Bench", dose: "25 min", intensity: "Moderate (2 clean reps left)", cue: "Smooth and controlled. Never grind a rep.", notes: "Light-to-moderate and technique-first. Trap-bar hinges, pull-ups and bench work stay at PMP." },
+            [E("traprdl", 3, "8", 75, VOL), E("latlunge", 3, "6 each side", 60, VOLS), E("gobsq", 2, "10", 60, VOL), E("assistpull", 3, "5", 75, VOL), E("dbbench", 2, "10", 60, VOL)]),
+          B("thu-speed", "First Step & Acceleration", { equipment: "Turf Lane", dose: "10 min", intensity: "High Intent, Full Recovery", cue: "React fast, push the ground behind you. Stop when you slow down.", notes: "A quick first step is what turns a ground ball into an out and a loose ball into a steal. Short and sharp — this is not a conditioning day." },
+            [E("walldrill", 3, "5 per leg", 45, SIDE), E("reactionstart", 5, "1 start", 45), E("accel", 4, "10 yards", 60)]),
+          B("thu-hoops", "Basketball: Vertical, Landing & Change of Direction", { equipment: "Plyo Boxes, Court or Turf, Cones", dose: "15 min", intensity: "Explosive, Low Reps", cue: "Land quiet. Stay low through every cut.", notes: "Box jumps need the PMP boxes. Skip this block the day before a race or a game." },
+            [E("boxjump", 3, "4 (step down)", 60, VOL), E("vertjump", 3, "4", 60, VOL), E("landing", 2, "5", 45), E("closeout", 4, "1", 45), E("proagility", 3, "1 rep", 60), E("lshuttle", 2, "1 rep", 60, OPT)]),
+          B("thu-arm", "Post-Throw Arm Care", { equipment: "Bands", dose: "5 min", intensity: "Light" }, [E("bander", 2, "12", 30), E("bandpull", 2, "15", 30)])
+        ] },
+      { id: "fri", name: "Friday", short: "Fri", env: "Home, Yard or Field", focus: "Second Base Footwork, Hoops Movement", duration: "55–70 min", intensity: "Moderate",
+        summary: "Warm-up, second-base footwork (range, backhand, double-play turn, quick release), rotational med ball work, basketball slides and jump stops, arm care, and an optional easy shake-out jog. Skill work the day after PMP, not another hard lift or quality run.",
+        blocks: [
+          B("fri-warm", "Dynamic Warm-Up", { equipment: "Yard or Field", dose: "8 min", intensity: "Easy" },
+            [E("legswing", 1, "10 each leg", 30, SIDE), E("askip", 2, "20 yards", 30), E("carioca", 2, "20 yards each way", 30), E("wgs", 1, "4 each side", 30, SIDE)]),
+          B("fri-2b", "Second Base Footwork & Quick Release", { equipment: "Baseballs, Glove, Wall or Partner", dose: "20 min", intensity: "Crisp, Game-Speed Feet", cue: "Quick feet, ball out front, short arm, balanced finish.", notes: "Stay on the balls of the feet. Throw only as hard as is comfortable. This can be done in a yard or at a field — it does not need the PMP turf. Arm care is below." },
+            [E("firststep", 4, "1 rep each side", 45, SIDE), E("gbshuffle", 3, "6", 45), E("backhand", 3, "6", 45), E("dpturn", 3, "6", 45), E("qrthrow", 3, "8", 30)]),
+          B("fri-power", "Rotational Power (at home)", { equipment: "7 lb Med Ball, Wall", dose: "8 min", intensity: "Explosive, Low Reps", cue: "Rotate from the hips for hitting power." },
+            [E("skater", 3, "5 each side", 45, VOLS), E("medscoop", 3, "5 each side", 45, VOLS), E("medchest", 2, "8", 45, OPT)]),
+          B("fri-bb", "Basketball Movement", { equipment: "Driveway, Yard or Court", dose: "10 min", intensity: "Moderate", cue: "Low stance, quick feet, quiet landings." },
+            [H("defslide", 3, 20, 40), E("jumpstop", 3, "5", 30), E("landing", 2, "5", 30, OPT)]),
+          B("fri-arm", "Post-Throw Arm Care", { equipment: "Bands", dose: "5 min", intensity: "Light" }, [E("csrecovery", 1, "full routine, about 5 min", 30)]),
+          B("fri-shake", "Optional Easy Shake-Out Jog", { equipment: "Outside or Treadmill", dose: "10–15 min", intensity: "Very Easy", cue: "Very easy. This should feel like a warm-up." },
+            [H("easyrun", 1, 900, 60, { opt: true, p: [600, 900, 1200] })])
+        ] },
+      { id: "sat", name: "Saturday", short: "Sat", env: "Outside", focus: "Long Run & Mobility", duration: "60–75 min", intensity: "Easy",
+        summary: "A long easy run (or race day in the cross country season), then hips, calves and ankles, foam rolling, and an easy mobility flow.",
+        blocks: [
+          B("sat-run", "Long Easy Run", { equipment: "Outside or Treadmill", dose: "30–45 min easy", intensity: "Easy (can talk in full sentences)", cue: "Easy, steady and relaxed. Walk breaks are fine.", notes: "Start with about 30 minutes and add a few minutes every couple of weeks. In cross country season, race on Saturday instead of this run." },
+            [H("longrun", 1, 2400, 60, { p: [1800, 2100, 2400, 2700, 3000] })]),
+          B("sat-mob", "Hips, Calves & Ankles", { equipment: "Mat, Foam Roller", dose: "15 min", intensity: "Easy", cue: "Breathe slowly. Never force a stretch." },
+            [E("hip9090", 2, "6 each side", 30, SIDE), H("hipflexor", 2, 30, 30, SIDE), H("calfstretch", 2, 30, 30, SIDE), H("hamstretch", 2, 30, 30, SIDE), E("ankleCARs", 2, "8 each direction", 30), E("foamroll", 1, "5 min", 30)]),
+          B("sat-flow", "Easy Mobility Flow", { equipment: "Mat", dose: "10 min", intensity: "Easy" }, [E("yoga", 1, "follow the video", 30, OPT)])
+        ] },
+      { id: "sun", name: "Sunday", short: "Sun", env: "Rest Day", focus: "Full Rest, Fuel & Sleep", duration: "Off", intensity: "Rest",
+        summary: "No training. Rest, eat well, drink water, and sleep. Easy walking is fine. This is when the legs get stronger.",
+        blocks: HABITS("sun")
+      }
+    ]
+  };
+
+  DG.PLANS = { DJ: dj, Hunter: hunter };
+  DG.CATS = [
+    ["Warm-up & mobility", ["legswing","askip","highknees","buttkicks","carioca","wgs","inchworm","jumprope","armcircles","foamroll","hip9090","hipflexor","tspine","deepsq","rockback","ankleDF","ankleCARs","yoga","calfstretch","hamstretch","runwarm","runform"]],
+    ["Arm care & grip", ["jband","csactivation","csrecovery","bander","bandir","pushupplus","wallslide","ytw","bandpull","crossbody","wristcurl","pronsup","grip","ricebucket","neckiso","qrthrow","lightcatch"]],
+    ["Lower body strength", ["gobsq","trapdl","traprdl","rfess","splitsq","sldl","stepup","latlunge","walklunge","kbswing","glutebridge","slbridge","calfraise","soleus","tibraise","nordic","shortfoot","toeyoga","latwalk","clamshell","wallsit","spanishsq","calfhold"]],
+    ["Upper body & core", ["pushup","dbbench","inclinedb","dbrow","chestrow","facepull","assistpull","invrow","seatedrow","deadbug","birddog","plank","sideplank","hollow","pallof","suitcase","farmer","deadhang","bearcrawl","woodchop"]],
+    ["Power, jumps & landing", ["boxjump","broadjump","pogo","squatjump","skater","landing","hopstick","vertjump","jumpstop","medslam","medscoop","medshot","medchest"]],
+    ["Speed & agility", ["accel","walldrill","sprint","proagility","lshuttle","defslide","backpedal","decel","ladder","closeout","reactionstart","shuttleint"]],
+    ["Catching & second base skills", ["catchstance","blocking","popfoot","framing","receiving","dpturn","gbshuffle","backhand","firststep"]],
+    ["Running", ["easyrun","strides","tempo","intervals","hills","longrun"]]
+  ];
+})();
+
+window.resolveLincolnVideo = function (item) {
+  if (!item) return null;
+  if (item.video) return { url: item.video, url2: null, search: !!item.videoSearch, title: item.videoTitle || "" };
+  var name = item.name || item.title || "";
+  return { url: "https://www.youtube.com/results?search_query=" + encodeURIComponent((item.q || name) + " exercise tutorial"), url2: null, search: true, title: "Search YouTube for " + name };
+};
+
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "lincoln-dj-hunter-v1";
+  var TABS = [
+    { id: "week", label: "Week" },
+    { id: "mon", label: "Mon", day: true },
+    { id: "tue", label: "Tue", day: true },
+    { id: "wed", label: "Wed", day: true },
+    { id: "thu", label: "Thu", day: true },
+    { id: "fri", label: "Fri", day: true },
+    { id: "sat", label: "Sat", day: true },
+    { id: "sun", label: "Sun", day: true },
+    { id: "library", label: "Library" },
+    { id: "log", label: "Log" }
+  ];
+
+  var state = loadState();
+  var activeTab = "week";
+  var timers = {};
+
+  function todayDow() {
+    return ["sun", "mon", "tue", "wed", "thu", "fri", "sat"][new Date().getDay()];
+  }
+
+  function isoWeekId(d) {
+    d = d ? new Date(d) : new Date();
+    var date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var dayNum = date.getUTCDay() || 7;
+    date.setUTCDate(date.getUTCDate() + 4 - dayNum);
+    var yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+    var week = Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+    return date.getUTCFullYear() + "-W" + String(week).padStart(2, "0");
+  }
+
+  function ymd(d) {
+    d = d ? new Date(d) : new Date();
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var da = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + da;
+  }
+
+  function emptyAthlete() {
+    return { checks: {}, velo: [], pens: [], runs: [], mode: "off", holdLog: {}, setProgress: {}, autoMark: true };
+  }
+
+  function loadState() {
+    var raw;
+    try { raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (e) { raw = null; }
+    if (!raw || typeof raw !== "object") raw = {};
+    if (raw.athlete !== "DJ" && raw.athlete !== "Hunter") raw.athlete = "DJ";
+    raw.data = raw.data || {};
+    ["DJ", "Hunter"].forEach(function (a) {
+      var d = raw.data[a] || emptyAthlete();
+      d.checks = d.checks || {};
+      d.velo = Array.isArray(d.velo) ? d.velo : [];
+      d.pens = Array.isArray(d.pens) ? d.pens : [];
+      d.holdLog = d.holdLog || {};
+      d.setProgress = d.setProgress || {};
+      if (typeof d.autoMark !== "boolean") d.autoMark = true;
+      d.runs = Array.isArray(d.runs) ? d.runs : [];
+      if (d.mode !== "in") d.mode = "off";
+      raw.data[a] = d;
+    });
+    raw.week = raw.week || isoWeekId();
+    return raw;
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function athlete() { return state.data[state.athlete]; }
+
+  var _vd = null;
+  function plan() { return window.DG.PLANS[state.athlete]; }
+  function seasonMode() { return athlete().mode === "in" ? "in" : "off"; }
+  function weekNum() { return Number(isoWeekId().split("-W")[1]) || 0; }
+  function fmtWork(w) {
+    if (w >= 120 && w % 60 === 0) return (w / 60) + " min";
+    if (w >= 120) return fmtTime(w);
+    return w + " s";
+  }
+  function buildItem(sp, dayId, used, inSeason) {
+    var Xd = window.DG.X[sp.k];
+    if (!Xd) return null;
+    var s = sp.s;
+    if (inSeason && sp.vol && s >= 3) s -= 1;
+    var base = dayId + "-" + sp.k, id = base;
+    used[base] = (used[base] || 0) + 1;
+    if (used[base] > 1) id = base + "-" + used[base];
+    var hold = sp.w != null;
+    var work = hold ? fmtWork(sp.w) : sp.r;
+    var dose = (s > 1 ? s + " \u00d7 " : "") + work + (hold && sp.es ? " each side" : "");
+    if (s > 1) dose += " \u00b7 rest " + sp.rest + " s";
+    var it = {
+      id: id, name: Xd.n, dose: dose, cue: Xd.cue + (sp.note ? " " + sp.note : ""),
+      sets: s, timerMode: hold ? "hold" : "rest", restSec: sp.rest, optional: !!sp.opt,
+      timer: hold ? { seconds: sp.w, presets: sp.p } : { rest: true, seconds: sp.rest }
+    };
+    var v = window.DG.VID[sp.k];
+    if (v) { it.video = v.url; it.videoTitle = v.title; }
+    return it;
+  }
+  function viewBlock(b, dayId, used, inSeason) {
+    var nb = { id: b.id, title: b.title, equipment: b.equipment, dose: b.dose, intensity: b.intensity, cue: b.cue, notes: b.notes,
+      neverSkip: b.neverSkip, noTimer: b.noTimer, noVideo: b.noVideo, bullpen: b.bullpen };
+    if (!b.ex) return nb;
+    var specs = b.ex.slice();
+    if (b.alt) {
+      var pick = b.alt[weekNum() % b.alt.length];
+      specs = [pick];
+      nb.notes = (b.notes || "") + " This week: " + window.DG.X[pick.k].n + ".";
+    }
+    var items = [];
+    specs.forEach(function (sp) {
+      if (inSeason && sp.opt) return;
+      var it = buildItem(sp, dayId, used, inSeason);
+      if (it) items.push(it);
+    });
+    if ((b.ex.length || b.alt) && !items.length) return null;
+    nb.items = items;
+    if (b.vk && window.DG.VID[b.vk]) { nb.video = window.DG.VID[b.vk].url; nb.videoTitle = window.DG.VID[b.vk].title; }
+    else if (b.q) { nb.video = "https://www.youtube.com/results?search_query=" + encodeURIComponent(b.q); nb.videoSearch = true; nb.videoTitle = "Search: " + b.q; }
+    else if (items.length) nb.noVideo = true;
+    return nb;
+  }
+  function days() {
+    if (_vd) return _vd;
+    var inS = seasonMode() === "in";
+    _vd = plan().days.map(function (d) {
+      var used = {};
+      var blocks = d.blocks.map(function (b) { return viewBlock(b, d.id, used, inS); }).filter(Boolean);
+      return { id: d.id, name: d.name, short: d.short, env: d.env, focus: d.focus, duration: d.duration, intensity: d.intensity, summary: d.summary, blocks: blocks };
+    });
+    return _vd;
+  }
+  function findDay(id) { return days().find(function (d) { return d.id === id; }); }
+
+
+  function checkKey(id) { return isoWeekId() + ":" + id; }
+
+  function isChecked(id) { return !!athlete().checks[checkKey(id)]; }
+
+  function setChecked(id, val) {
+    if (val) athlete().checks[checkKey(id)] = true;
+    else delete athlete().checks[checkKey(id)];
+    saveState();
+  }
+
+  function collectIds(day) {
+    var ids = [];
+    day.blocks.forEach(function (b) {
+      ids.push(b.id);
+      (b.items || []).forEach(function (it) { ids.push(it.id); });
+    });
+    return ids;
+  }
+
+  function dayProgress(day) {
+    var ids = collectIds(day);
+    if (!ids.length) return { done: 0, total: 0, pct: 0 };
+    var done = ids.filter(isChecked).length;
+    return { done: done, total: ids.length, pct: Math.round((done / ids.length) * 100) };
+  }
+
+  function days_() { return days(); }
+
+  function weekProgress() {
+    var days = days_().filter(function (d) { return d.id !== "sun"; });
+    var done = 0;
+    days.forEach(function (d) { if (dayProgress(d).pct === 100) done += 1; });
+    return { done: done, total: days.length };
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function lifestyleBlock(block) {
+    var n = (block && (block.name || block.title) || "");
+    return !!block.noTimer || /Hydration protocol|Nutrition adherence|Sleep optimization|Recovery tracking/.test(n);
+  }
+
+  function videoLinks(item) {
+    if (item && item.noVideo) return "";
+    var v = window.resolveLincolnVideo ? window.resolveLincolnVideo(item) : null;
+    if (!v || !v.url) {
+      if (item && item.video) v = { url: item.video, url2: item.video2, search: false };
+    }
+    if (!v || !v.url) return "";
+    var html = videoBtn(v.url, v.search ? "Search YouTube for a demo" : "Watch video", v.search);
+    if (v.url2) html += videoBtn(v.url2, "Second video", false);
+    if (v.search) html += '<div class="video-note">No single verified demo was on file for this one, so this opens a YouTube search. Needs internet.</div>';
+    else if (v.title) html += '<div class="video-note">' + esc(v.title) + " · Opens in a new tab (needs internet).</div>";
+    else html += '<div class="video-note">Opens in a new tab and needs internet. The app still works offline.</div>';
+    return html;
+  }
+
+  function videoBtn(url, label, isSearch) {
+    if (!url) return "";
+    return '<a class="video-link' + (isSearch ? " search" : "") + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
+      (label || (isSearch ? "Search YouTube" : "Watch video")) + "</a>";
+  }
+
+  function parseSets(block) {
+    if (block.sets) return Number(block.sets);
+    var d = String(block.dose || "") + " " + String(block.notes || "");
+    var m = d.match(/(\d+)\s*(?:–|-|to)\s*(\d+)\s*(?:sets|rounds)/i);
+    if (m) return Number(m[1]);
+    m = d.match(/(\d+)\s*(?:sets|rounds)/i);
+    if (m) return Number(m[1]);
+    if (/\b(2|3|4)\s*x\s*\d/i.test(d)) {
+      var m2 = d.match(/\b(\d)\s*x\s*/i);
+      if (m2) return Number(m2[1]);
+    }
+    if (/\d+\s*min|\d+\s*Minutes|0:\d{2}/i.test(d) && !/sets|rounds|reps/i.test(d)) return 1;
+    return 3;
+  }
+
+  function parseWorkSeconds(block) {
+    if (block.timer && block.timer.seconds && !block.timer.rest) return Number(block.timer.seconds);
+    var d = String(block.dose || "");
+    var m = d.match(/(\d+)\s*(?:–|-|to)\s*(\d+)\s*s\b/i);
+    if (m) return Number(m[1]);
+    m = d.match(/(\d+)\s*s(?:ec|econds)?\b/i);
+    if (m) return Number(m[1]);
+    m = d.match(/(\d+)\s*Minutes/i);
+    if (m) return Number(m[1]) * 60;
+    m = d.match(/(\d+)–(\d+)\s*min/i);
+    if (m) return Number(m[1]) * 60;
+    m = d.match(/(\d+)\s*min/i);
+    if (m) return Number(m[1]) * 60;
+    m = d.match(/0:(\d{2})\b/);
+    if (m) return Number(m[1]);
+    return 0;
+  }
+
+  function isHoldBlock(block) {
+    if (block.timerMode === "hold") return true;
+    if (block.timerMode === "rest") return false;
+    if (block.timer && block.timer.seconds && !block.timer.rest) return true;
+    var d = String(block.dose || "") + " " + String(block.title || block.name || "");
+    if (/\b(hold|holds|iso)\b/i.test(d) && !/\breps?\b/i.test(d)) return true;
+    if (/\d+\s*(?:–|-)?\s*\d*\s*s(?:ec|econds)?\b/i.test(d) && !/\breps?\b/i.test(d)) return true;
+    if (/\d+\s*Minutes|\d+\s*min\b|0:\d{2}/i.test(d) && !/\breps?\b/i.test(d) && !/\bsets? of\s+\d+\s*reps/i.test(d)) return true;
+    return false;
+  }
+
+  function shouldTimer(block) {
+    if (!block || block.noTimer || lifestyleBlock(block)) return false;
+    if (block.bullpen) return false;
+    return true;
+  }
+
+  function timerConfig(block) {
+    var hold = isHoldBlock(block);
+    var work = parseWorkSeconds(block);
+    if (hold && !work) work = 25;
+    var rest = (block.timer && block.timer.rest && block.timer.seconds) ? Number(block.timer.seconds) : (work && work >= 90 ? 60 : 75);
+    if (block.restSec) rest = Number(block.restSec);
+    if (rest < 30) rest = 60;
+    var workPresets = hold ? (work >= 90 ? [60, 90, 120, 180] : (work >= 40 ? [30, 45, 60, 90] : [15, 20, 25, 30, 45])) : [];
+    if (block.timer && block.timer.presets && !block.timer.rest) workPresets = block.timer.presets;
+    return {
+      hold: hold,
+      work: work || 0,
+      rest: rest,
+      sets: parseSets(block),
+      workPresets: workPresets,
+      restPresets: [45, 60, 75, 90],
+      suggested: !!(block.timer && block.timer.suggested)
+    };
+  }
+
+  function getSetsDone(id) {
+    return athlete().setProgress[checkKey(id)] || 0;
+  }
+
+  function setSetsDone(id, n, total, title) {
+    n = Math.max(0, Math.min(total, n));
+    if (n) athlete().setProgress[checkKey(id)] = n;
+    else delete athlete().setProgress[checkKey(id)];
+    if (n >= total) setChecked(id, true);
+    saveState();
+  }
+
+  function badgeHtml(block) {
+    var h = "";
+    if (block.neverSkip) h += '<span class="badge skip">Never skip</span>';
+    if (block.added) h += '<span class="badge added">Added</span>';
+    if (block.optional) h += '<span class="badge added">Optional</span>';
+    if (block.suggested) h += '<span class="badge added">Suggested duration</span>';
+    return h ? '<div class="badges">' + h + "</div>" : "";
+  }
+
+  function kvHtml(block) {
+    var rows = [];
+    if (block.dose) rows.push(["Dose", block.dose]);
+    if (block.equipment) rows.push(["Gear", block.equipment]);
+    if (block.intensity) rows.push(["Intensity", block.intensity]);
+    if (block.source) rows.push(["Source", block.source]);
+    if (block.day) rows.push(["Day", block.day]);
+    if (!rows.length) return "";
+    return "<dl class=\"kv\">" + rows.map(function (r) {
+      return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>";
+    }).join("") + "</dl>";
+  }
+
+  function setTimerHtml(block) {
+    if (!shouldTimer(block)) return "";
+    var cfg = timerConfig(block);
+    var tid = (block.id || "t") + "-tmr";
+    var done = getSetsDone(block.id);
+    var auto = athlete().autoMark !== false;
+    var hint = cfg.hold
+      ? ("Hold timer · " + cfg.sets + " set" + (cfg.sets > 1 ? "s" : "") + ". Start the countdown, then a " + fmtTime(cfg.rest) + " rest.")
+      : ("Rest timer · " + cfg.sets + " set" + (cfg.sets > 1 ? "s" : "") + ". After your reps, start rest (about 60–90 s, adjustable).");
+    if (cfg.suggested) hint += " Duration was suggested (Added); the plan does not list one.";
+    var dots = "";
+    for (var i = 1; i <= cfg.sets; i++) {
+      dots += '<button type="button" data-set-dot="' + i + '"' + (i <= done ? ' class="on"' : "") + ' aria-label="Set ' + i + (i <= done ? " done" : "") + '">' + i + "</button>";
+    }
+    var presets = cfg.hold ? cfg.workPresets : cfg.restPresets;
+    var initial = cfg.hold ? (cfg.work || 25) : cfg.rest;
+    var startLabel = cfg.hold ? "Start hold" : "Set done + rest";
+    var html = '<div class="set-timer timer-box" data-timer="' + esc(tid) + '" data-check-id="' + esc(block.id) +
+      '" data-seconds="' + initial + '" data-work="' + (cfg.work || 0) + '" data-rest="' + cfg.rest +
+      '" data-hold="' + (cfg.hold ? "1" : "0") + '" data-sets="' + cfg.sets + '" data-phase="' + (cfg.hold ? "work" : "rest") + '">' +
+      '<div class="set-timer-head"><span class="phase">' + (cfg.hold ? "Hold" : "Rest") + "</span>" +
+      '<div class="set-dots">Sets ' + dots + "</div></div>" +
+      '<p class="hint">' + esc(hint) + "</p>";
+    if (cfg.hold) {
+      html += '<div class="presets" data-preset-kind="work">' + cfg.workPresets.map(function (p) {
+        return '<button type="button" data-preset="' + p + '" data-preset-kind="work"' + (p === cfg.work ? ' class="on"' : "") + ">" + fmtTime(p) + "</button>";
+      }).join("") + "</div>";
+    }
+    html += '<div class="presets" data-preset-kind="rest"><span class="hint" style="margin-right:6px">Rest</span>' +
+      cfg.restPresets.map(function (p) {
+        return '<button type="button" data-preset="' + p + '" data-preset-kind="rest"' + (p === cfg.rest ? ' class="on"' : "") + ">" + fmtTime(p) + "</button>";
+      }).join("") + "</div>";
+    html += '<div class="timer-face">' + fmtTime(initial) + "</div>" +
+      '<div class="timer-controls">' +
+      '<button type="button" data-act="start">' + startLabel + "</button>" +
+      '<button type="button" data-act="pause">Pause</button>' +
+      '<button type="button" data-act="reset">Reset</button>' +
+      "</div>" +
+      '<label class="auto-row"><input type="checkbox" data-auto-mark' + (auto ? " checked" : "") + "> Auto-mark the set done when the timer ends</label>" +
+      "</div>";
+    return html;
+  }
+
+  function timerHtml(id, t) {
+    // Back-compat wrapper; set timers are preferred.
+    if (!t) return "";
+    return setTimerHtml({ id: id.replace(/-tmr$/, ""), timer: t, dose: t.seconds + " s", sets: t.sets || 3 });
+  }
+
+  function fmtTime(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return m + ":" + String(s).padStart(2, "0");
+  }
+
+  function checkbox(id, title) {
+    return '<label class="check-wrap"><input type="checkbox" data-check="' + esc(id) + '"' +
+      (isChecked(id) ? " checked" : "") + '><span class="sr-only">Done: ' + esc(title) + "</span></label>";
+  }
+
+  function itemHtml(it) {
+    return '<div class="subitem">' +
+      checkbox(it.id, it.name) +
+      '<label>' + esc(it.name) +
+      (it.dose ? '<div class="footnote">' + esc(it.dose) + "</div>" : "") +
+      (it.cue ? '<div class="footnote">' + esc(it.cue) + "</div>" : "") +
+      (it.notes ? '<div class="footnote">' + esc(it.notes) + "</div>" : "") +
+      (it.added ? ' <span class="badge added">Added</span>' : "") +
+      (it.optional ? ' <span class="badge added">Optional</span>' : "") +
+      "</label>" +
+      videoLinks(it) +
+      setTimerHtml(it) +
+      "</div>";
+  }
+
+  function blockHtml(block) {
+    var cls = "card";
+    if (block.neverSkip) cls += " never-skip";
+    if (block.added) cls += " added";
+    var html = '<article class="' + cls + '"><div class="card-top">' +
+      checkbox(block.id, block.title) +
+      '<div class="card-title"><h3>' + esc(block.title) + "</h3>" + badgeHtml(block) + "</div></div>" +
+      '<div class="card-body">' + kvHtml(block);
+    if (block.cue) html += '<p class="cue"><strong>Cue:</strong> ' + esc(block.cue) + "</p>";
+    if (block.notes) html += '<p class="notes">' + esc(block.notes) + "</p>";
+    html += videoLinks(block);
+    if (block.items && block.items.length) {
+      html += '<div class="subitems">' + block.items.map(itemHtml).join("") + "</div>";
+    }
+    if (!block.items || !block.items.length) html += setTimerHtml(block);
+    else if (block.timer) html += setTimerHtml(block);
+    if (block.bullpen) html += bullpenHtml();
+    if (block.linkTo) {
+      var linkLabel = block.linkTo === "ankle" ? "Ankle ROM" : block.linkTo === "holds" ? "Static Holds" : block.linkTo === "catcher" ? "Catcher & Grip" : "Drill Library";
+      html += '<div class="btn-row"><button type="button" class="btn-ghost" data-goto="' + esc(block.linkTo) + '">Open ' + linkLabel + "</button></div>";
+    }
+    html += "</div></article>";
+    return html;
+  }
+
+  function getPen() {
+    var a = athlete();
+    var today = ymd();
+    if (!a.livePen || a.livePen.date !== today) {
+      a.livePen = { date: today, pitches: 0, strikes: 0, fpsAttempts: 0, fps: 0, fb: 0, os: 0, sit: 0 };
+    }
+    return a.livePen;
+  }
+
+  function bullpenHtml() {
+    var p = getPen();
+    var warn = p.pitches >= 30;
+    var strikePct = p.pitches ? Math.round((p.strikes / p.pitches) * 100) : 0;
+    var fpsPct = p.fpsAttempts ? Math.round((p.fps / p.fpsAttempts) * 100) : 0;
+    function row(label, field, val) {
+      return '<div class="counter-row"><span class="label">' + label + '</span><div class="stepper">' +
+        '<button type="button" data-pen="' + field + '" data-delta="-1">\u2212</button>' +
+        '<span class="val">' + val + '</span>' +
+        '<button type="button" data-pen="' + field + '" data-delta="1">+</button></div></div>';
+    }
+    return '<div class="counter' + (warn ? " warn" : "") + '" id="bullpen-box">' +
+      "<h4>Pitch tracker \u00b7 30 pitch cap</h4>" +
+      (warn ? '<p class="notes"><strong>Pitch cap reached.</strong> That is the limit for this session. Follow your league\u2019s pitch-count and rest rules.</p>' : "") +
+      row("Total pitches (max 30)", "pitches", p.pitches) + row("Strikes", "strikes", p.strikes) +
+      row("First-pitch attempts", "fpsAttempts", p.fpsAttempts) + row("First-pitch strikes", "fps", p.fps) +
+      '<p class="stat-line">Strikes: <b>' + (p.pitches ? strikePct + "%" : "\u2014") + "</b></p>" +
+      '<p class="stat-line">First-pitch strikes: <b>' + (p.fpsAttempts ? fpsPct + "%" : "\u2014") + "</b></p>" +
+      '<p class="footnote">Mix of fastballs and off-speed with a plan for every pitch. Save the finished session to the Log tab if you want a history.</p>' +
+      '<div class="btn-row"><button type="button" class="btn-gold" data-act="save-pen">Save this session to the log</button>' +
+      '<button type="button" class="btn" data-act="reset-pen">Reset today\'s count</button></div>' +
+      "</div>";
+  }
+
+  function dayPage(day) {
+    var p = dayProgress(day);
+    var html = '<div class="hero-card">' +
+      '<div class="env">' + esc(day.env) + "</div>" +
+      "<h2>" + esc(day.name) + "</h2>" +
+      '<div class="hero-meta">' +
+      '<span class="chip gold">' + esc(day.duration) + "</span>" +
+      '<span class="chip">' + esc(day.intensity) + "</span>" +
+      '<span class="chip green">' + p.done + "/" + p.total + " done</span>" +
+      (seasonMode() === "in" ? '<span class="chip">In-season</span>' : "") +
+      "</div>" +
+      '<p class="focus">' + esc(day.summary) + "</p>" +
+      (day.holdsNote ? '<p class="notes">' + esc(day.holdsNote) + "</p>" : "") +
+      "</div>";
+    day.blocks.forEach(function (b) { html += blockHtml(b); });
+    return html;
+  }
+
+  function weekPage() {
+    var P = plan(), wp = weekProgress(), inS = seasonMode() === "in";
+    var html = '<div class="hero-card">' +
+      '<div class="env">' + (inS ? "In-season week" : "Off-season week") + " \u00b7 " + esc(P.sub) + "</div>" +
+      "<h2>Plan for " + esc(state.athlete) + "</h2>" +
+      '<p class="focus">' + esc(P.intro) + "</p>" +
+      '<p class="notes">This week: ' + wp.done + " of " + wp.total + " training days fully checked off.</p>" +
+      "</div>";
+    html += '<div class="card"><h3>Season mode</h3><p class="notes">Pick the mode that matches right now.</p>' +
+      '<div class="season-switch" role="group" aria-label="Season mode">' +
+      '<button type="button" data-season="off" class="' + (inS ? "" : "on") + '">Off-season (full plan)</button>' +
+      '<button type="button" data-season="in" class="' + (inS ? "on" : "") + '">In-season (lighter)</button></div>' +
+      '<p class="footnote">' + (inS ? "In-season is on: lifts and jumps drop by 1 set, optional items are hidden, and the hardest conditioning is skipped so games and races stay first." : "Off-season is on: the full plan, with every optional item shown.") + "</p></div>";
+    html += '<div class="week-grid">';
+    var today = todayDow();
+    days().forEach(function (d) {
+      var p = dayProgress(d);
+      html += '<button type="button" class="week-day' + (d.id === today ? " today" : "") + '" data-goto="' + d.id + '">' +
+        '<div class="dow">' + esc(d.short) + "</div>" +
+        '<div class="info"><b>' + esc(d.env) + "</b><span>" + esc(d.focus) + "</span></div>" +
+        '<div class="pct">' + (d.id === "sun" ? "Rest" : p.pct + "%") + "</div></button>";
+    });
+    html += "</div>";
+    html += '<div class="card" style="margin-top:14px"><h3>Ground rules</h3><ul class="tip-list">' + P.tips.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>";
+    html += '<div class="card"><h3>In-season guide</h3><ul class="tip-list">' + P.inSeason.map(function (t) { return "<li><strong>" + esc(t[0]) + ":</strong> " + esc(t[1]) + "</li>"; }).join("") + "</ul></div>";
+    html += '<p class="install-hint">Add this page to your Home Screen from the browser menu to use it like an app, even offline once it has been opened.</p>';
+    return html;
+  }
+
+  function libraryPage() {
+    var P = plan();
+    var usedOn = {};
+    P.days.forEach(function (d) {
+      d.blocks.forEach(function (b) {
+        (b.ex || []).concat(b.alt || []).forEach(function (sp) {
+          usedOn[sp.k] = usedOn[sp.k] || [];
+          if (usedOn[sp.k].indexOf(d.short) < 0) usedOn[sp.k].push(d.short);
+        });
+      });
+    });
+    var html = '<div class="hero-card"><div class="env">Exercise library</div><h2>Every exercise in ' + esc(state.athlete) + '\u2019s plan</h2>' +
+      '<p class="focus">Each one has a coaching cue and a demo video. Videos open in a new tab and need internet; the app itself still works offline. Search to filter.</p></div>' +
+      '<input class="search" id="lib-search" type="search" placeholder="Search exercises or cues" aria-label="Search exercises">';
+    html += '<div id="lib-groups">';
+    window.DG.CATS.forEach(function (c) {
+      var keys = c[1].filter(function (k) { return usedOn[k]; });
+      if (!keys.length) return;
+      html += '<section class="lib-group" data-group="' + esc(c[0]) + '"><div class="group-title">' + esc(c[0]) + "</div>";
+      keys.forEach(function (k) {
+        var x = window.DG.X[k], v = window.DG.VID[k];
+        var hay = [c[0], x.n, x.cue].join(" ").toLowerCase();
+        html += '<article class="card lib-card" data-hay="' + esc(hay) + '"><div class="card-title"><h3>' + esc(x.n) + '</h3></div><div class="card-body" style="padding-left:0">' +
+          '<p class="cue"><strong>Cue:</strong> ' + esc(x.cue) + "</p>" +
+          '<div class="used-on">Used on: ' + esc(usedOn[k].join(", ")) + "</div>" +
+          videoLinks({ name: x.n, video: v && v.url, videoTitle: v && v.title }) + "</div></article>";
+      });
+      html += "</section>";
+    });
+    html += "</div>";
+    return html;
+  }
+
+  function sparkSvg(values, goal) {
+    if (!values.length) return "";
+    var w = 480, h = 64, p = 6;
+    var max = Math.max(goal || 0, Math.max.apply(null, values), 1);
+    var min = Math.min.apply(null, values.concat([0]));
+    var span = Math.max(max - min, 1);
+    var pts = values.map(function (v, i) {
+      var x = p + (i * (w - p * 2) / Math.max(values.length - 1, 1));
+      var y = h - p - ((v - min) / span) * (h - p * 2);
+      return x.toFixed(1) + "," + y.toFixed(1);
+    });
+    var gy = h - p - (((goal || 0) - min) / span) * (h - p * 2);
+    return '<svg class="spark" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" aria-hidden="true">' +
+      (goal ? '<line x1="0" y1="' + gy.toFixed(1) + '" x2="' + w + '" y2="' + gy.toFixed(1) + '" stroke="rgba(214,177,90,0.5)" stroke-dasharray="4 4"/>' : "") +
+      '<polyline fill="none" stroke="#3ecf7a" stroke-width="3" points="' + pts.join(" ") + '"/>' +
+      "</svg>";
+  }
+
+  function goalsPage() {
+    var a = athlete();
+    var html = '<div class="hero-card"><div class="env">Log</div><h2>' + esc(state.athlete) + (state.athlete === "Hunter" ? "\u2019s throwing log" : "\u2019s run log") + "</h2>" +
+      '<p class="focus">' + (state.athlete === "Hunter" ? "Keep track of velocity and pitching sessions. Progress over weeks matters more than any single day." : "Write down each run. Seeing the minutes add up is motivating, and it helps spot when to back off.") + "</p></div>";
+    if (state.athlete === "Hunter") {
+      var latest = a.velo.slice().sort(function (x, y) { return x.date.localeCompare(y.date); });
+      var lastV = latest.length ? latest[latest.length - 1].mph : null;
+      html += '<div class="card"><h3>Velocity log</h3>' +
+        '<p class="notes">Latest' + (lastV != null ? ": <strong>" + esc(lastV) + " mph</strong>" : " is not logged yet") + ". Test it fresh and warm, not tired.</p>" +
+        (latest.length ? sparkSvg(latest.map(function (v) { return v.mph; }), 0) : "") +
+        '<form class="log-form" id="velo-form" style="margin-top:10px">' +
+        '<div class="row"><label>Date <input name="date" type="date" required value="' + ymd() + '"></label>' +
+        '<label>Velocity (mph) <input name="mph" type="number" min="0" max="120" step="0.1" required inputmode="decimal"></label></div>' +
+        '<button class="btn-gold" type="submit">Save velocity</button></form><div class="log-list">';
+      a.velo.map(function (v, i) { return { v: v, i: i }; }).sort(function (x, y) { return x.v.date.localeCompare(y.v.date); }).reverse().forEach(function (row) {
+        html += '<div class="log-item"><span>' + esc(row.v.date) + " \u00b7 <strong>" + esc(row.v.mph) + " mph</strong></span>" +
+          '<button type="button" data-del-velo="' + row.i + '">Remove</button></div>';
+      });
+      html += "</div></div>";
+      html += '<div class="card"><h3>Pitching session log</h3>' +
+        '<p class="notes">Save a session from the Wednesday tracker, or add one here.</p>' +
+        '<form class="log-form" id="pen-form"><label>Date <input name="date" type="date" required value="' + ymd() + '"></label>' +
+        '<div class="row"><label>Pitches <input name="pitches" type="number" min="1" max="30" required></label>' +
+        '<label>Strikes <input name="strikes" type="number" min="0" max="30" required></label></div>' +
+        '<div class="row"><label>First-pitch attempts <input name="fpsAttempts" type="number" min="0" max="30" required></label>' +
+        '<label>First-pitch strikes <input name="fps" type="number" min="0" max="30" required></label></div>' +
+        '<button class="btn-gold" type="submit">Save session</button></form><div class="log-list">';
+      a.pens.slice().reverse().forEach(function (p, i) {
+        var sp = p.pitches ? Math.round((p.strikes / p.pitches) * 100) : 0;
+        var fp = p.fpsAttempts ? Math.round((p.fps / p.fpsAttempts) * 100) : 0;
+        html += '<div class="log-item"><span>' + esc(p.date) + " \u00b7 " + esc(p.strikes) + "/" + esc(p.pitches) + " strikes (" + sp + "%) \u00b7 FPS " + esc(p.fps) + "/" + esc(p.fpsAttempts) + " (" + fp + "%)</span>" +
+          '<button type="button" data-del-pen="' + (a.pens.length - 1 - i) + '">Remove</button></div>';
+      });
+      html += "</div></div>";
+    } else {
+      var total = a.runs.reduce(function (n, r) { return n + (Number(r.minutes) || 0); }, 0);
+      html += '<div class="card"><h3>Run log</h3>' +
+        '<p class="notes">Total logged: <strong>' + total + " min</strong> across " + a.runs.length + " run" + (a.runs.length === 1 ? "" : "s") + ".</p>" +
+        '<form class="log-form" id="run-form">' +
+        '<div class="row"><label>Date <input name="date" type="date" required value="' + ymd() + '"></label>' +
+        '<label>Type <select name="type"><option>Easy</option><option>Tempo</option><option>Intervals</option><option>Hills</option><option>Long</option><option>Race</option></select></label></div>' +
+        '<div class="row"><label>Minutes <input name="minutes" type="number" min="1" max="240" required inputmode="numeric"></label>' +
+        '<label>Miles (optional) <input name="miles" type="number" min="0" max="30" step="0.01" inputmode="decimal"></label></div>' +
+        '<button class="btn-gold" type="submit">Save run</button></form><div class="log-list">';
+      a.runs.map(function (r, i) { return { r: r, i: i }; }).sort(function (x, y) { return x.r.date.localeCompare(y.r.date); }).reverse().forEach(function (row) {
+        html += '<div class="log-item"><span>' + esc(row.r.date) + " \u00b7 <strong>" + esc(row.r.type) + "</strong> \u00b7 " + esc(row.r.minutes) + " min" + (row.r.miles ? " \u00b7 " + esc(row.r.miles) + " mi" : "") + "</span>" +
+          '<button type="button" data-del-run="' + row.i + '">Remove</button></div>';
+      });
+      html += "</div></div>";
+    }
+    html += '<div class="footer-actions"><button type="button" class="btn danger" data-act="reset-week">Clear this week\u2019s checkboxes for ' + esc(state.athlete) + "</button></div>";
+    return html;
+  }
+
+  function disclaimerHtml() {
+    return '<p class="disclaimer">This app follows the Diamond Grind is a general training guide for young athletes. A coach, trainer or parent should adjust volumes, loads and drills for each athlete’s age, experience and how they feel. Stop if anything hurts, and tell a coach or parent if soreness lasts more than a day or two.</p>';
+  }
+
+  function renderHeader() {
+    var wp = weekProgress();
+    var pct = Math.round((wp.done / wp.total) * 100);
+    var root = document.getElementById("header-root");
+    var a = state.athlete;
+    root.innerHTML =
+      '<div class="header-row">' +
+      '<img class="logo-mark" alt="Diamond Grind" width="48" height="48" src="icons/logo-mark.png">' +
+      '<div class="header-titles"><h1>Diamond Grind</h1>' +
+      "<p>" + esc(plan().sub) + "</p></div>" +
+      '<div class="athlete-switch" role="group" aria-label="Choose athlete">' +
+      '<button type="button" data-athlete="DJ" class="' + (a === "DJ" ? "active-dj" : "") + '">DJ</button>' +
+      '<button type="button" data-athlete="Hunter" class="' + (a === "Hunter" ? "active-hunter" : "") + '">Hunter</button>' +
+      "</div></div>" +
+      '<div class="week-progress"><span>' + esc(a) + " · " + wp.done + "/" + wp.total + " days</span>" +
+      '<div class="bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div></div>';
+  }
+
+  function renderNav() {
+    var nav = document.getElementById("nav-tabs");
+    nav.innerHTML = TABS.map(function (t) {
+      var done = false;
+      if (t.day) {
+        var day = findDay(t.id);
+        done = day && dayProgress(day).pct === 100 && t.id !== "sun";
+      }
+      return '<button type="button" role="tab" data-tab="' + t.id + '" aria-selected="' +
+        (activeTab === t.id ? "true" : "false") + '"' + (done ? ' class="done"' : "") + ">" +
+        (t.day ? '<span class="dot"></span>' : "") + esc(t.label) + "</button>";
+    }).join("");
+    var selected = nav.querySelector('[aria-selected="true"]');
+    if (selected && selected.scrollIntoView) {
+      selected.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    }
+  }
+
+  function pageHtml() {
+    if (activeTab === "week") return weekPage();
+    if (activeTab === "library") return libraryPage();
+    if (activeTab === "log") return goalsPage();
+    var day = findDay(activeTab);
+    return day ? dayPage(day) : weekPage();
+  }
+
+  function render() {
+    _vd = null;
+    renderHeader();
+    renderNav();
+    var main = document.getElementById("main");
+    main.innerHTML = '<div class="page active">' + pageHtml() + disclaimerHtml() + "</div>";
+    restoreTimers();
+  }
+
+  function restoreTimers() {
+    Object.keys(timers).forEach(function (id) {
+      var t = timers[id];
+      var box = document.querySelector('[data-timer="' + id + '"]');
+      if (!box) return;
+      box.classList.toggle("running", t.running);
+      box.classList.toggle("done", t.left === 0 && !t.running);
+      box.classList.toggle("resting", t.phase === "rest");
+      var face = box.querySelector(".timer-face");
+      if (face) face.textContent = fmtTime(t.left);
+      var phaseEl = box.querySelector(".phase");
+      if (phaseEl) phaseEl.textContent = t.phase === "rest" ? "Rest" : (box.getAttribute("data-hold") === "1" ? "Hold" : "Rest");
+      var work = Number(box.getAttribute("data-work") || 0);
+      var rest = Number(box.getAttribute("data-rest") || 75);
+      box.querySelectorAll("[data-preset]").forEach(function (b) {
+        var kind = b.getAttribute("data-preset-kind") || "";
+        var val = Number(b.getAttribute("data-preset"));
+        if (kind === "work") b.classList.toggle("on", val === work);
+        else if (kind === "rest") b.classList.toggle("on", val === rest);
+        else b.classList.toggle("on", val === t.total);
+      });
+      var startBtn = box.querySelector('[data-act="start"]');
+      if (startBtn) {
+        startBtn.textContent = t.phase === "rest" ? "Start rest" : (box.getAttribute("data-hold") === "1" ? "Start hold" : "Set done + rest");
+      }
+    });
+  }
+
+  function onTimerComplete(id, box) {
+    var checkId = box.getAttribute("data-check-id");
+    var hold = box.getAttribute("data-hold") === "1";
+    var t = timers[id];
+    var auto = athlete().autoMark !== false;
+    if (t.phase !== "rest") {
+      if (auto && checkId) {
+        var total = Number(box.getAttribute("data-sets") || 3);
+        setSetsDone(checkId, getSetsDone(checkId) + 1, total);
+        box.querySelectorAll("[data-set-dot]").forEach(function (b) {
+          b.classList.toggle("on", Number(b.getAttribute("data-set-dot")) <= getSetsDone(checkId));
+        });
+        var chk = document.querySelector('input[data-check="' + checkId + '"]');
+        if (chk) chk.checked = isChecked(checkId);
+        renderHeader();
+        renderNav();
+      }
+      var rest = Number(box.getAttribute("data-rest") || 75);
+      t.phase = "rest";
+      t.total = rest;
+      t.left = rest;
+      t.running = true;
+      t.end = Date.now() + rest * 1000;
+      box.setAttribute("data-phase", "rest");
+      box.setAttribute("data-seconds", String(rest));
+    } else {
+      t.phase = hold ? "work" : "rest";
+      var next = hold ? Number(box.getAttribute("data-work") || 25) : Number(box.getAttribute("data-rest") || 75);
+      t.total = next;
+      t.left = next;
+      t.running = false;
+      box.setAttribute("data-phase", t.phase);
+      box.setAttribute("data-seconds", String(next));
+    }
+  }
+
+  function beep() {
+    try {
+      var ctx = new (window.AudioContext || window.webkitAudioContext)();
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.value = 880;
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.2, ctx.currentTime + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.5);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.55);
+    } catch (e) {}
+    if (navigator.vibrate) navigator.vibrate([200, 80, 200]);
+  }
+
+  function tickTimers() {
+    var now = Date.now();
+    var dirty = false;
+    Object.keys(timers).forEach(function (id) {
+      var t = timers[id];
+      if (!t.running) return;
+      var left = Math.max(0, t.end - now) / 1000;
+      t.left = left;
+      if (left <= 0) {
+        t.running = false;
+        t.left = 0;
+        beep();
+        var box = document.querySelector('[data-timer="' + id + '"]');
+        if (box) onTimerComplete(id, box);
+      }
+      dirty = true;
+    });
+    if (dirty) restoreTimers();
+  }
+  setInterval(tickTimers, 200);
+
+  function ensureTimer(id, seconds, phase) {
+    if (!timers[id]) timers[id] = { total: seconds, left: seconds, running: false, end: 0, phase: phase || "work" };
+    if (phase && !timers[id].running) {
+      /* keep existing running timer */
+    }
+    return timers[id];
+  }
+
+  function onClick(e) {
+    var athleteBtn = e.target.closest("[data-athlete]");
+    if (athleteBtn) {
+      state.athlete = athleteBtn.getAttribute("data-athlete");
+      saveState();
+      render();
+      return;
+    }
+    var seasonBtn = e.target.closest("[data-season]");
+    if (seasonBtn) {
+      athlete().mode = seasonBtn.getAttribute("data-season") === "in" ? "in" : "off";
+      saveState();
+      render();
+      return;
+    }
+    var tabBtn = e.target.closest("[data-tab]");
+    if (tabBtn) {
+      setTab(tabBtn.getAttribute("data-tab"));
+      return;
+    }
+    var go = e.target.closest("[data-goto]");
+    if (go) {
+      setTab(go.getAttribute("data-goto"));
+      return;
+    }
+    var check = e.target.closest("input[data-check]");
+    if (check) {
+      setChecked(check.getAttribute("data-check"), check.checked);
+      renderHeader();
+      renderNav();
+      return;
+    }
+    var penBtn = e.target.closest("[data-pen]");
+    if (penBtn) {
+      var field = penBtn.getAttribute("data-pen");
+      var delta = Number(penBtn.getAttribute("data-delta"));
+      var p = getPen();
+      if (field === "pitches") {
+        var next = p.pitches + delta;
+        if (next > 30) next = 30;
+        if (next < 0) next = 0;
+        if (delta > 0 && p.pitches >= 30) { saveState(); render(); return; }
+        p.pitches = next;
+        if (p.strikes > p.pitches) p.strikes = p.pitches;
+        if (p.fpsAttempts > p.pitches) p.fpsAttempts = p.pitches;
+        if (p.fps > p.fpsAttempts) p.fps = p.fpsAttempts;
+      } else {
+        p[field] = Math.max(0, (p[field] || 0) + delta);
+        if (field === "strikes" && p.strikes > p.pitches) {
+          p.pitches = Math.min(30, p.strikes);
+        }
+        if (field === "fps" && p.fps > p.fpsAttempts) p.fpsAttempts = p.fps;
+        if (field === "fpsAttempts" && p.fps > p.fpsAttempts) p.fps = p.fpsAttempts;
+        if (p.fpsAttempts > 30) p.fpsAttempts = 30;
+        if (p.fps > 30) p.fps = 30;
+      }
+      saveState();
+      render();
+      return;
+    }
+    var act = e.target.closest("[data-act]");
+    if (act) {
+      var name = act.getAttribute("data-act");
+      if (name === "save-pen") {
+        var live = getPen();
+        if (live.pitches > 0) {
+          athlete().pens.push({
+            date: live.date,
+            pitches: live.pitches,
+            strikes: live.strikes,
+            fpsAttempts: live.fpsAttempts,
+            fps: live.fps
+          });
+          saveState();
+          setTab("log");
+        }
+        return;
+      }
+      if (name === "reset-pen") {
+        athlete().livePen = { date: ymd(), pitches: 0, strikes: 0, fpsAttempts: 0, fps: 0 };
+        saveState();
+        render();
+        return;
+      }
+      if (name === "reset-week") {
+        if (confirm("Clear " + state.athlete + "’s checkboxes for this week? Velocity and strike logs stay.")) {
+          var prefix = isoWeekId() + ":";
+          Object.keys(athlete().checks).forEach(function (k) {
+            if (k.indexOf(prefix) === 0) delete athlete().checks[k];
+          });
+          Object.keys(athlete().setProgress || {}).forEach(function (k) {
+            if (k.indexOf(prefix) === 0) delete athlete().setProgress[k];
+          });
+          saveState();
+          render();
+        }
+        return;
+      }
+      var box = act.closest("[data-timer]");
+      if (box) {
+        var id = box.getAttribute("data-timer");
+        var hold = box.getAttribute("data-hold") === "1";
+        var phase = box.getAttribute("data-phase") || (hold ? "work" : "rest");
+        var t = ensureTimer(id, Number(box.getAttribute("data-seconds")), phase);
+        t.phase = t.phase || phase;
+        if (name === "start") {
+          // Rep-based "Set done + rest" starts the rest phase and can mark the set.
+          if (!hold && !t.running && t.left >= t.total - 0.25) {
+            t.phase = "rest";
+            t.total = Number(box.getAttribute("data-rest") || 75);
+            t.left = t.total;
+            box.setAttribute("data-phase", "rest");
+            if (athlete().autoMark !== false) {
+              var checkId0 = box.getAttribute("data-check-id");
+              var total0 = Number(box.getAttribute("data-sets") || 3);
+              if (checkId0) {
+                setSetsDone(checkId0, getSetsDone(checkId0) + 1, total0);
+                box.querySelectorAll("[data-set-dot]").forEach(function (b) {
+                  b.classList.toggle("on", Number(b.getAttribute("data-set-dot")) <= getSetsDone(checkId0));
+                });
+                var chk0 = document.querySelector('input[data-check="' + checkId0 + '"]');
+                if (chk0) chk0.checked = isChecked(checkId0);
+                renderHeader();
+                renderNav();
+              }
+            }
+          }
+          if (t.left <= 0) t.left = t.total;
+          t.running = true;
+          t.end = Date.now() + t.left * 1000;
+        } else if (name === "pause") {
+          t.running = false;
+          t.left = Math.max(0, (t.end - Date.now()) / 1000);
+        } else if (name === "reset") {
+          t.running = false;
+          t.phase = hold ? "work" : "rest";
+          t.total = hold ? Number(box.getAttribute("data-work") || box.getAttribute("data-seconds")) : Number(box.getAttribute("data-rest") || 75);
+          t.left = t.total;
+          box.setAttribute("data-phase", t.phase);
+          box.setAttribute("data-seconds", String(t.total));
+        }
+        restoreTimers();
+        return;
+      }
+    }
+    var autoBox = e.target.closest("[data-auto-mark]");
+    if (autoBox && e.target.matches("[data-auto-mark]")) {
+      athlete().autoMark = e.target.checked;
+      saveState();
+      return;
+    }
+    var dot = e.target.closest("[data-set-dot]");
+    if (dot) {
+      var boxD = dot.closest("[data-timer]");
+      var checkId = boxD && boxD.getAttribute("data-check-id");
+      var total = Number(boxD.getAttribute("data-sets") || 3);
+      var n = Number(dot.getAttribute("data-set-dot"));
+      var current = getSetsDone(checkId);
+      setSetsDone(checkId, n === current ? n - 1 : n, total);
+      boxD.querySelectorAll("[data-set-dot]").forEach(function (b) {
+        b.classList.toggle("on", Number(b.getAttribute("data-set-dot")) <= getSetsDone(checkId));
+      });
+      var chk = document.querySelector('input[data-check="' + checkId + '"]');
+      if (chk) chk.checked = isChecked(checkId);
+      renderHeader();
+      renderNav();
+      return;
+    }
+    var preset = e.target.closest("[data-preset]");
+    if (preset) {
+      var box2 = preset.closest("[data-timer]");
+      var id2 = box2.getAttribute("data-timer");
+      var sec = Number(preset.getAttribute("data-preset"));
+      var kind = preset.getAttribute("data-preset-kind") || "";
+      var t2 = ensureTimer(id2, sec, box2.getAttribute("data-phase") || "work");
+      if (kind === "rest") {
+        box2.setAttribute("data-rest", String(sec));
+        if (t2.phase === "rest" || box2.getAttribute("data-hold") !== "1") {
+          t2.total = sec; t2.left = sec; t2.running = false; t2.phase = "rest";
+          box2.setAttribute("data-seconds", String(sec));
+          box2.setAttribute("data-phase", "rest");
+        }
+      } else {
+        box2.setAttribute("data-work", String(sec));
+        if (t2.phase !== "rest") {
+          t2.total = sec; t2.left = sec; t2.running = false;
+          box2.setAttribute("data-seconds", String(sec));
+        }
+      }
+      restoreTimers();
+      return;
+    }
+    var dv = e.target.closest("[data-del-velo]");
+    if (dv) {
+      athlete().velo.splice(Number(dv.getAttribute("data-del-velo")), 1);
+      saveState();
+      render();
+      return;
+    }
+    var dr = e.target.closest("[data-del-run]");
+    if (dr) {
+      athlete().runs.splice(Number(dr.getAttribute("data-del-run")), 1);
+      saveState();
+      render();
+      return;
+    }
+    var dp = e.target.closest("[data-del-pen]");
+    if (dp) {
+      athlete().pens.splice(Number(dp.getAttribute("data-del-pen")), 1);
+      saveState();
+      render();
+    }
+  }
+
+  function onSubmit(e) {
+    if (e.target && e.target.id === "velo-form") {
+      e.preventDefault();
+      var fd = new FormData(e.target);
+      var mph = Number(fd.get("mph"));
+      var date = String(fd.get("date") || ymd());
+      if (!isFinite(mph) || mph <= 0) return;
+      athlete().velo.push({ date: date, mph: mph });
+      saveState();
+      render();
+    }
+    if (e.target && e.target.id === "run-form") {
+      e.preventDefault();
+      var rf = new FormData(e.target);
+      var mins = Number(rf.get("minutes"));
+      if (!isFinite(mins) || mins <= 0) return;
+      var mi = Number(rf.get("miles"));
+      athlete().runs.push({ date: String(rf.get("date") || ymd()), type: String(rf.get("type") || "Easy"), minutes: mins, miles: mi > 0 ? mi : 0 });
+      saveState();
+      render();
+    }
+    if (e.target && e.target.id === "pen-form") {
+      e.preventDefault();
+      var f = new FormData(e.target);
+      var row = {
+        date: String(f.get("date") || ymd()),
+        pitches: Number(f.get("pitches")),
+        strikes: Number(f.get("strikes")),
+        fpsAttempts: Number(f.get("fpsAttempts")),
+        fps: Number(f.get("fps"))
+      };
+      if (!row.pitches || row.pitches > 30) return;
+      if (row.strikes > row.pitches) row.strikes = row.pitches;
+      if (row.fps > row.fpsAttempts) row.fps = row.fpsAttempts;
+      athlete().pens.push(row);
+      saveState();
+      render();
+    }
+  }
+
+  function onInput(e) {
+    if (e.target && e.target.id === "lib-search") {
+      var q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll(".lib-card").forEach(function (card) {
+        var hay = card.getAttribute("data-hay") || "";
+        card.style.display = !q || hay.indexOf(q) !== -1 ? "" : "none";
+      });
+      document.querySelectorAll(".lib-group").forEach(function (g) {
+        var any = Array.prototype.some.call(g.querySelectorAll(".lib-card"), function (c) {
+          return c.style.display !== "none";
+        });
+        g.style.display = any ? "" : "none";
+      });
+    }
+  }
+
+  function registerPwa() {
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    }
+  }
+
+  document.addEventListener("click", onClick);
+  document.addEventListener("submit", onSubmit);
+  document.addEventListener("input", onInput);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+
+  function validTab(id) {
+    return TABS.some(function (t) { return t.id === id; });
+  }
+
+  function setTab(id) {
+    if (!validTab(id)) id = "week";
+    activeTab = id;
+    var hash = "#" + id;
+    if (location.hash !== hash) {
+      try { history.replaceState(null, "", hash); } catch (e) { location.hash = id; }
+    }
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function boot() {
+    var h = (location.hash || "").replace(/^#/, "");
+    if (validTab(h)) activeTab = h;
+    registerPwa();
+    render();
+    window.addEventListener("hashchange", function () {
+      var next = (location.hash || "").replace(/^#/, "");
+      if (validTab(next) && next !== activeTab) {
+        activeTab = next;
+        render();
+        window.scrollTo(0, 0);
+      }
+    });
+  }
+})();
+
+  </script>
+</body>
+</html>
